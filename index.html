@@ -1448,6 +1448,10 @@
 
         <div class="form-grid" style="margin-top:14px;">
           <div>
+            <label>Filtrar Lei / Código / Eixo</label>
+            <input id="vmFilterLaw" type="text" placeholder="Ex.: Eleitoral, 6.015, Consumidor..." oninput="renderVadeMecum()" />
+          </div>
+          <div>
             <label>Selecionar Diploma Legal</label>
             <select id="vmLawSelect" onchange="renderVadeMecum()"></select>
           </div>
@@ -2118,7 +2122,107 @@
       { id: "abuso_autoridade", name: "Abuso de Autoridade (Lei 13.869/2019)", axis: "Penal Especial", total: 45, read: [] },
       { id: "interceptacao", name: "Interceptação Telefônica (Lei 9.296/1996)", axis: "Penal Especial", total: 12, read: [] },
       { id: "lavagem_dinheiro", name: "Lavagem de Dinheiro (Lei 9.613/1998)", axis: "Penal Especial", total: 18, read: [] },
-      { id: "estatuto_desarmamento", name: "Estatuto do Desarmamento (Lei 10.826/2003)", axis: "Penal Especial", total: 37, read: [] }
+      { id: "estatuto_desarmamento", name: "Estatuto do Desarmamento (Lei 10.826/2003)", axis: "Penal Especial", total: 37, read: [] },
+      { id: "lei6015", name: "Lei de Registros Públicos (Lei 6.015/1973)", axis: "Registros Públicos", total: 299, read: [] },
+      { id: "lei8245", name: "Lei do Inquilinato (Lei 8.245/1991)", axis: "Civil", total: 90, read: [] },
+      { id: "lei8009", name: "Impenhorabilidade do Bem de Família (Lei 8.009/1990)", axis: "Civil", total: 8, read: [] },
+      { id: "lei13146", name: "Estatuto da Pessoa com Deficiência (Lei 13.146/2015)", axis: "Direitos Humanos", total: 127, read: [] },
+      { id: "lei10741", name: "Estatuto da Pessoa Idosa (Lei 10.741/2003)", axis: "Direitos Humanos", total: 118, read: [] },
+      { id: "lei5478", name: "Lei de Alimentos (Lei 5.478/1968)", axis: "Civil / Família", total: 29, read: [] },
+      { id: "lei11804", name: "Alimentos Gravídicos (Lei 11.804/2008)", axis: "Civil / Família", total: 12, read: [] },
+      { id: "lei8560", name: "Investigação de Paternidade (Lei 8.560/1992)", axis: "Civil / Família", total: 10, read: [] },
+      { id: "lei9514", name: "SFI e Alienação Fiduciária (Lei 9.514/1997)", axis: "Civil / Imobiliário", total: 42, read: [] },
+      { id: "lei6766", name: "Parcelamento do Solo Urbano (Lei 6.766/1979)", axis: "Urbanístico", total: 55, read: [] },
+      { id: "lei10257", name: "Estatuto da Cidade (Lei 10.257/2001)", axis: "Urbanístico", total: 58, read: [] },
+      { id: "lei4591", name: "Condomínios e Incorporações (Lei 4.591/1964)", axis: "Civil / Imobiliário", total: 70, read: [] },
+      { id: "lei13874", name: "Lei da Liberdade Econômica (Lei 13.874/2019)", axis: "Empresarial / Econômico", total: 20, read: [] },
+      { id: "lei9099", name: "Juizados Especiais Cíveis e Criminais (Lei 9.099/1995)", axis: "Processo Civil", total: 97, read: [] },
+      { id: "lei7347", name: "Lei da Ação Civil Pública (Lei 7.347/1985)", axis: "Processo Coletivo", total: 23, read: [] },
+      { id: "lei4717", name: "Lei da Ação Popular (Lei 4.717/1965)", axis: "Constitucional / Coletivo", total: 22, read: [] },
+      { id: "lei12016", name: "Lei do Mandado de Segurança (Lei 12.016/2009)", axis: "Constitucional / Processo", total: 29, read: [] },
+      { id: "lei9307", name: "Lei de Arbitragem (Lei 9.307/1996)", axis: "Processo Civil", total: 44, read: [] },
+      { id: "lei13140", name: "Lei de Mediação (Lei 13.140/2015)", axis: "Processo Civil", total: 48, read: [] },
+      { id: "dl911", name: "Alienação Fiduciária de Bens Móveis (Dec.-Lei 911/1969)", axis: "Civil / Empresarial", total: 9, read: [] },
+      { id: "lei14382", name: "Sistema Eletrônico dos Registros Públicos (Lei 14.382/2022)", axis: "Registros Públicos", total: 21, read: [] },
+      { id: "lc35", name: "Lei Orgânica da Magistratura Nacional — LOMAN (LC 35/1979)", axis: "Carreiras Jurídicas", total: 147, read: [] },
+      { id: "lei8625", name: "Lei Orgânica Nacional do Ministério Público (Lei 8.625/1993)", axis: "Carreiras Jurídicas", total: 89, read: [] },
+      { id: "lc75", name: "Lei Orgânica do Ministério Público da União (LC 75/1993)", axis: "Carreiras Jurídicas", total: 295, read: [] },
+      { id: "lc80", name: "Lei Orgânica da Defensoria Pública (LC 80/1994)", axis: "Carreiras Jurídicas", total: 150, read: [] },
+      { id: "lei8906", name: "Estatuto da Advocacia e da OAB (Lei 8.906/1994)", axis: "Carreiras Jurídicas", total: 87, read: [] },
+      { id: "lei13327", name: "Carreiras Jurídicas Federais e Honorários (Lei 13.327/2016)", axis: "Carreiras Jurídicas", total: 49, read: [] },
+      { id: "lei9289", name: "Custas da Justiça Federal (Lei 9.289/1996)", axis: "Processo Civil", total: 19, read: [] },
+      { id: "lei10259", name: "Juizados Especiais Federais (Lei 10.259/2001)", axis: "Processo Civil", total: 27, read: [] },
+      { id: "lei12153", name: "Juizados Especiais da Fazenda Pública (Lei 12.153/2009)", axis: "Processo Civil", total: 28, read: [] },
+      { id: "lei12965", name: "Marco Civil da Internet (Lei 12.965/2014)", axis: "Digital", total: 32, read: [] },
+      { id: "lei9609", name: "Lei do Software (Lei 9.609/1998)", axis: "Digital / Propriedade", total: 17, read: [] },
+      { id: "lei9610", name: "Lei de Direitos Autorais (Lei 9.610/1998)", axis: "Civil / Propriedade", total: 115, read: [] },
+      { id: "lei12737", name: "Lei de Crimes Informáticos (Lei 12.737/2012)", axis: "Penal / Digital", total: 4, read: [] },
+      { id: "lei14155", name: "Fraudes Eletrônicas (Lei 14.155/2021)", axis: "Penal / Digital", total: 4, read: [] },
+      { id: "lei14129", name: "Lei do Governo Digital (Lei 14.129/2021)", axis: "Administrativo / Digital", total: 55, read: [] },
+      { id: "lei14063", name: "Assinaturas Eletrônicas (Lei 14.063/2020)", axis: "Digital", total: 19, read: [] },
+      { id: "lei8935", name: "Lei dos Cartórios — Notários e Registradores (Lei 8.935/1994)", axis: "Registros Públicos", total: 55, read: [] },
+      { id: "lei9492", name: "Lei de Protesto de Títulos (Lei 9.492/1997)", axis: "Registros Públicos", total: 44, read: [] },
+      { id: "lei13465", name: "Regularização Fundiária Rural e Urbana — REURB (Lei 13.465/2017)", axis: "Urbanístico / Agrário", total: 109, read: [] },
+      { id: "lei4504", name: "Estatuto da Terra (Lei 4.504/1964)", axis: "Agrário", total: 128, read: [] },
+      { id: "lei8629", name: "Lei da Reforma Agrária (Lei 8.629/1993)", axis: "Agrário", total: 27, read: [] },
+      { id: "lei5868", name: "Sistema Nacional de Cadastro Rural (Lei 5.868/1972)", axis: "Agrário", total: 15, read: [] },
+      { id: "lei11977", name: "Programa Minha Casa, Minha Vida e Reg. Fundiária (Lei 11.977/2009)", axis: "Urbanístico", total: 86, read: [] },
+      { id: "lei12651", name: "Código Florestal (Lei 12.651/2012)", axis: "Ambiental", total: 84, read: [] },
+      { id: "dec678", name: "Pacto de San José da Costa Rica — CADH (Dec. 678/1992)", axis: "Direitos Humanos", total: 82, read: [] },
+      { id: "dec4388", name: "Estatuto de Roma do TPI (Dec. 4.388/2002)", axis: "Direitos Humanos / Internacional", total: 128, read: [] },
+      { id: "lei13445", name: "Lei de Migração (Lei 13.445/2017)", axis: "Direitos Humanos", total: 125, read: [] },
+      { id: "lei7716", name: "Lei de Crimes de Racismo (Lei 7.716/1989)", axis: "Direitos Humanos / Penal", total: 22, read: [] },
+      { id: "lei9474", name: "Estatuto dos Refugiados (Lei 9.474/1997)", axis: "Direitos Humanos", total: 49, read: [] },
+      { id: "lei14532", name: "Injúria Racial como Crime de Racismo (Lei 14.532/2023)", axis: "Direitos Humanos / Penal", total: 4, read: [] },
+      { id: "lei9504", name: "Lei das Eleições (Lei 9.504/1997)", axis: "Eleitoral", total: 107, read: [] },
+      { id: "lc64", name: "Lei das Inelegibilidades (LC 64/1990)", axis: "Eleitoral", total: 27, read: [] },
+      { id: "lei9096", name: "Lei dos Partidos Políticos (Lei 9.096/1995)", axis: "Eleitoral", total: 63, read: [] },
+      { id: "lei9709", name: "Plebiscito, Referendo e Iniciativa Popular (Lei 9.709/1998)", axis: "Constitucional / Eleitoral", total: 16, read: [] },
+      { id: "lei13165", name: "Reforma Eleitoral (Lei 13.165/2015)", axis: "Eleitoral", total: 17, read: [] },
+      { id: "lei13487", name: "Fundo Especial de Financiamento de Campanha (Lei 13.487/2017)", axis: "Eleitoral", total: 6, read: [] },
+      { id: "lei14192", name: "Violência Política contra a Mulher (Lei 14.192/2021)", axis: "Eleitoral / Direitos Humanos", total: 8, read: [] },
+      { id: "lei10962", name: "Oferta e Afixação de Preços (Lei 10.962/2004)", axis: "Consumidor", total: 7, read: [] },
+      { id: "lei12291", name: "Exemplar do CDC nos Estabelecimentos (Lei 12.291/2010)", axis: "Consumidor", total: 3, read: [] },
+      { id: "lei12414", name: "Lei do Cadastro Positivo (Lei 12.414/2011)", axis: "Consumidor", total: 19, read: [] },
+      { id: "lei14181", name: "Prevenção e Tratamento do Superendividamento (Lei 14.181/2021)", axis: "Consumidor", total: 5, read: [] },
+      { id: "dec2181", name: "Sistema Nacional de Defesa do Consumidor — SNDC (Dec. 2.181/1997)", axis: "Consumidor", total: 67, read: [] },
+      { id: "lei7990_ba", name: "Estatuto dos Policiais Militares da Bahia (Lei 7.990/2001)", axis: "Estadual BA", total: 220, read: [] },
+      { id: "lei3374_ba", name: "Estatuto do Servidor Policial Civil BA (Lei 3.374/1975)", axis: "Estadual BA", total: 115, read: [] },
+      { id: "lei11357_ba", name: "RPPS dos Servidores Estaduais BA — FUNPREV/BAPREV (Lei 11.357/2009)", axis: "Estadual BA", total: 85, read: [] },
+      { id: "lei11373_ba", name: "Organização da Polícia Civil da Bahia (Lei 11.373/2009)", axis: "Estadual BA", total: 75, read: [] },
+      { id: "lei13182_ba", name: "Estatuto da Igualdade Racial e Intolerância Religiosa BA (Lei 13.182/2014)", axis: "Estadual BA", total: 60, read: [] },
+      { id: "lei8261_ba", name: "Estatuto do Magistério Público Estadual BA (Lei 8.261/2002)", axis: "Estadual BA", total: 130, read: [] },
+      { id: "lei9605", name: "Lei de Crimes Ambientais (Lei 9.605/1998)", axis: "Ambiental", total: 82, read: [] },
+      { id: "lei12305", name: "Política Nacional de Resíduos Sólidos (Lei 12.305/2010)", axis: "Ambiental", total: 57, read: [] },
+      { id: "lei11445", name: "Diretrizes Nacionais para o Saneamento Básico (Lei 11.445/2007)", axis: "Ambiental / Urbanístico", total: 60, read: [] },
+      { id: "lei12587", name: "Política Nacional de Mobilidade Urbana (Lei 12.587/2012)", axis: "Urbanístico", total: 28, read: [] },
+      { id: "lei13089", name: "Estatuto da Metrópole (Lei 13.089/2015)", axis: "Urbanístico", total: 25, read: [] },
+      { id: "lei9069_ssa", name: "Plano Diretor de Desenvolvimento Urbano — PDDU Salvador (Lei 9.069/2016)", axis: "Municipal Salvador", total: 350, read: [] },
+      { id: "lei9148_ssa", name: "Ordenamento do Uso e Ocupação do Solo — LOUOS Salvador (Lei 9.148/2016)", axis: "Municipal Salvador", total: 310, read: [] },
+      { id: "lei7186_ssa", name: "Código Tributário e de Rendas de Salvador (Lei 7.186/2006)", axis: "Municipal Salvador", total: 340, read: [] },
+      { id: "lc01_ssa", name: "Regime Jurídico Único dos Servidores de Salvador (LC 01/1991)", axis: "Municipal Salvador", total: 280, read: [] },
+      { id: "lei9273_ssa", name: "Regime Disciplinar da Guarda Civil Municipal de Salvador (Lei 9.273/2017)", axis: "Municipal Salvador", total: 95, read: [] },
+      { id: "dec23738_ssa", name: "Código de Conduta da Alta Administração Municipal Salvador (Dec. 23.738/2013)", axis: "Municipal Salvador", total: 25, read: [] },
+      { id: "dec35617_ssa", name: "Código de Ética da CGM e do SICOI Salvador (Dec. 35.617/2022)", axis: "Municipal Salvador", total: 35, read: [] },
+      { id: "dec15805_ba", name: "Regulamento do Processo Administrativo Estadual BA (Dec. 15.805/2014)", axis: "Estadual BA", total: 95, read: [] },
+      { id: "dec7629_ba", name: "Regulamento do Processo Administrativo Fiscal — RPAF BA (Dec. 7.629/1999)", axis: "Tributário / Estadual BA", total: 185, read: [] },
+      { id: "dec22416_ba", name: "Transição para o Regime da Lei 14.133/2021 na Bahia (Dec. 22.416/2023)", axis: "Estadual BA", total: 15, read: [] },
+      { id: "dec22597_ba", name: "Bens de Consumo Comuns e de Luxo na Bahia (Dec. 22.597/2024)", axis: "Estadual BA", total: 12, read: [] },
+      { id: "dec22598_ba", name: "Estudos Técnicos Preliminares — ETP na Bahia (Dec. 22.598/2024)", axis: "Estadual BA", total: 18, read: [] },
+      { id: "dec23113_ba", name: "Procedimentos de Licitações e Contratos Estaduais BA (Dec. 23.113/2024)", axis: "Estadual BA", total: 30, read: [] },
+      { id: "dec9266_ba", name: "Convênios e Instrumentos Congêneres na Bahia (Dec. 9.266/2004)", axis: "Estadual BA", total: 45, read: [] },
+      { id: "lei13214_ba", name: "Política de Desenvolvimento Territorial do Estado da Bahia (Lei 13.214/2014)", axis: "Estadual BA", total: 22, read: [] },
+      { id: "lei10955_ba", name: "Estrutura Organizacional da Administração Estadual BA (Lei 10.955/2007)", axis: "Estadual BA", total: 40, read: [] },
+      { id: "lei12618_ba", name: "Lei de Acesso à Informação do Estado da Bahia (Lei 12.618/2012)", axis: "Estadual BA", total: 45, read: [] },
+      { id: "lei14634_ba", name: "Lei de Licitações e Contratos Administrativos da Bahia (Lei 14.634/2023)", axis: "Estadual BA", total: 85, read: [] },
+      { id: "lei14783_ba", name: "Política de Consensualidade na Administração Pública BA (Lei 14.783/2024)", axis: "Estadual BA", total: 30, read: [] },
+      { id: "lei3956_ba", name: "Código Tributário do Estado da Bahia — COTEB (Lei 3.956/1981)", axis: "Tributário / Estadual BA", total: 215, read: [] },
+      { id: "lei7014_ba", name: "Lei do ICMS do Estado da Bahia (Lei 7.014/1996)", axis: "Tributário / Estadual BA", total: 55, read: [] },
+      { id: "lei4826_ba", name: "Lei do ITD — Transmissão Causa Mortis e Doação BA (Lei 4.826/1989)", axis: "Tributário / Estadual BA", total: 25, read: [] },
+      { id: "lei6348_ba", name: "Lei do IPVA do Estado da Bahia (Lei 6.348/1991)", axis: "Tributário / Estadual BA", total: 22, read: [] },
+      { id: "lei13199_ba", name: "Alterações na Legislação Tributária Estadual BA (Lei 13.199/2014)", axis: "Tributário / Estadual BA", total: 18, read: [] },
+      { id: "lei12846", name: "Lei Anticorrupção (Lei 12.846/2013)", axis: "Administrativo", total: 31, read: [] },
+      { id: "lei13303", name: "Lei das Estatais (Lei 13.303/2016)", axis: "Administrativo", total: 97, read: [] }
     ];
 
     const CALENDAR_EVENTS = [
@@ -2974,9 +3078,16 @@
     // Vade Mecum
     function populateLawSelect() {
       const sel = document.getElementById("vmLawSelect");
+      const q = (document.getElementById("vmFilterLaw")?.value || "").trim().toLowerCase();
       const current = sel.value || state.laws[0]?.id;
-      sel.innerHTML = state.laws.map(l => `<option value="${l.id}">${l.name} (${l.read.length}/${l.total})</option>`).join("");
-      if (current) sel.value = current;
+      const filtered = q
+        ? state.laws.filter(l => (l.name + " " + l.axis).toLowerCase().includes(q))
+        : state.laws;
+      const listToShow = filtered.length ? filtered : state.laws;
+      sel.innerHTML = listToShow.map(l => `<option value="${l.id}">[${l.axis}] ${l.name} (${l.read.length}/${l.total})</option>`).join("");
+      if (current && listToShow.some(l => l.id === current)) {
+        sel.value = current;
+      }
     }
 
     function renderVadeMecum() {
