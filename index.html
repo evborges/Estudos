@@ -1,0 +1,3929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Estudos — Bia (v12)</title>
+  <style>
+    :root {
+      --bg: #dfd3ef;
+      --surface: #ede5f7;
+      --surface-soft: #e2d5f2;
+      --border: #b9a2d8;
+      --text: #2a1b3d;
+      --muted: #5a4475;
+      --accent: #6d3b9e;
+      --accent-strong: #4e2478;
+      --accent-soft: #d5c1ec;
+      --warn: #c46a00;
+      --warn-soft: #fff2e0;
+      --danger: #b42362;
+      --danger-soft: #ffe6f0;
+      --shadow: 0 8px 24px rgba(68, 34, 114, 0.08);
+      --font-scale: 16px;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #171224;
+      --surface: #221a35;
+      --surface-soft: #2c2144;
+      --border: #433266;
+      --text: #f3ecff;
+      --muted: #bfaee0;
+      --accent: #b794f4;
+      --accent-strong: #d6bcfa;
+      --accent-soft: #372859;
+      --warn: #f6ad55;
+      --warn-soft: #3d2c1b;
+      --danger: #f687b3;
+      --danger-soft: #421f35;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    body[data-theme="light"][data-palette="barbie"] {
+      --bg: #f5d8e6;
+      --surface: #fcecf3;
+      --surface-soft: #f0d0df;
+      --border: #d89ab8;
+      --text: #3d162a;
+      --muted: #6e3552;
+      --accent: #b3266d;
+      --accent-strong: #87174f;
+      --accent-soft: #ebc2d6;
+      --shadow: 0 8px 24px rgba(224, 33, 138, 0.09);
+    }
+
+    body.difficult-mode {
+      filter: saturate(0.88);
+    }
+
+    body.difficult-mode .secondary-widget {
+      display: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--font-scale);
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--accent-strong);
+    }
+
+    .brand span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .timer-pill .pause-readout {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    body[data-theme="dark"] button.primary {
+      color: #171224;
+    }
+
+    button.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    button.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    body[data-theme="dark"] button.active {
+      color: #171224;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .nav button {
+      border-radius: 999px;
+      padding: 8px 15px;
+      background: var(--surface);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: var(--accent-strong);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent-strong);
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border: 1px solid var(--border);
+    }
+
+    .pill.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: var(--warn);
+    }
+
+    .pill.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .progress-wrap {
+      height: 12px;
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .day-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+    }
+
+    .day-row .clickable-title {
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .celebration {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    .celebration.show {
+      display: block;
+      animation: pop 0.28s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.96); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .art-btn {
+      padding: 6px 4px;
+      font-size: 0.78rem;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .art-btn.read {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    body[data-theme="dark"] .art-btn.read {
+      color: #171224;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 34, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .difficult-banner {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    body.difficult-mode .difficult-banner {
+      display: block;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+
+    /* === v5 Clean & Airy Spacing Overrides === */
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 72px;
+    }
+    .topbar {
+      padding: 18px 22px;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .controls {
+      gap: 10px;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      line-height: 1;
+    }
+    .nav {
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav button {
+      padding: 9px 16px;
+    }
+    .mode-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .card {
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .countdown-carousel-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+    .countdown-carousel {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      min-width: 260px;
+      justify-content: space-between;
+    }
+    .countdown-carousel-info {
+      text-align: center;
+      flex: 1;
+    }
+    .countdown-carousel-info .cd-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .countdown-carousel-info .cd-days {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-strong);
+      margin: 2px 0;
+    }
+    .countdown-carousel-info .cd-date {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .carousel-arrow {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    .notebook-tip {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .wide-file-field {
+      grid-column: span 2;
+    }
+    @media (max-width: 640px) {
+      .wide-file-field { grid-column: span 1; }
+    }
+    .undo-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-strong);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      z-index: 1200;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    body[data-theme="dark"] .undo-bar {
+      color: #171224;
+    }
+    .undo-bar.show {
+      display: inline-flex;
+    }
+    .undo-bar button {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: none;
+    }
+    .prompt-drawer {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--accent);
+    }
+    .prompt-drawer textarea {
+      margin-top: 6px;
+      min-height: 90px;
+      font-size: 0.85rem;
+    }
+    .mini-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+    .mini-bar-label {
+      width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+    .mini-bar-track {
+      flex: 1;
+      height: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* === v6 Utility Corner Bar & Monthly Calendar Grid === */
+    .utility-corner {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .utility-corner button {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    .utility-corner .icon-btn {
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+    }
+    .cal-month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+    }
+    .cal-month-nav strong {
+      font-size: 1.05rem;
+      color: var(--accent-strong);
+      text-transform: capitalize;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .cal-weekday {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 4px 0;
+    }
+    .cal-day {
+      min-height: 58px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .cal-day:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cal-day.today {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .cal-day.has-event {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+    .cal-day-num {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cal-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 4px;
+    }
+    .cal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .cal-dot.exam {
+      background: var(--danger);
+    }
+    .topbar {
+      padding: 28px 32px;
+      gap: 24px;
+      margin-bottom: 22px;
+      min-height: 112px;
+    }
+
+    /* === v9 Native Charts: Desempenho & Horas Líquidas por Disciplina === */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .chart-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .chart-panel h4 {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      color: var(--accent-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chart-bar-item {
+      margin-bottom: 12px;
+    }
+    .chart-bar-item:last-child {
+      margin-bottom: 0;
+    }
+    .chart-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+    }
+    .chart-bar-name {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chart-bar-val {
+      font-weight: 800;
+      color: var(--accent-strong);
+      white-space: nowrap;
+    }
+    .chart-bar-track {
+      height: 14px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      transition: width 0.35s ease;
+    }
+    .chart-bar-fill.acc-high {
+      background: linear-gradient(90deg, #4f9e73, #2f7d57);
+    }
+    .chart-bar-fill.acc-mid {
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+    }
+    .chart-bar-fill.acc-low {
+      background: linear-gradient(90deg, #d96b94, var(--danger));
+    }
+    .chart-bar-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .chart-bar-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .chart-bar-actions button {
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      border-radius: 7px;
+    }
+
+    /* === v10 Subject Distinct Colors, Attention Drill-down & Pós-Graduação === */
+    .attention-bar-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: block;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .attention-bar-btn:hover, .attention-bar-btn.selected {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+    .drilldown-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+    }
+    .alert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body data-theme="light" data-palette="lilac">
+  <div class="app">
+    <div class="utility-corner" aria-label="Aparência e acessibilidade">
+      <button onclick="adjustFont(-1)" title="Diminuir fonte">A-</button>
+      <button onclick="adjustFont(0)" title="Fonte padrão">A</button>
+      <button onclick="adjustFont(1)" title="Aumentar fonte">A+</button>
+      <button id="paletteBtn" onclick="togglePalette()">Cor: Lilás</button>
+      <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Alternar modo claro/escuro" aria-label="Alternar modo claro/escuro">🌙</button>
+    </div>
+    <header class="topbar">
+      <div class="brand">
+        <h1>Central de Estudos — Bia</h1>
+        <span>Zero decisão • Seg–Sex (2h–3h) • Prioridade: Construção da Base → PGE-BA & Carreiras de Topo</span>
+      </div>
+      <div class="controls">
+        <div class="timer-pill" title="Cronômetro automático de sessão">
+          <span>Estudo: <strong id="studyTimerDisplay">00:00:00</strong></span>
+          <span class="pause-readout" id="pauseTimerWrap" style="display:none;">| Pausa: <span id="pauseTimerDisplay">00:00:00</span></span>
+          <button id="togglePauseBtn" class="soft-accent" onclick="toggleStudyPause()">Pausar</button>
+          <select id="timerCatSelect" title="Categoria ao salvar sessão" style="width:auto; padding:3px 8px; border-radius:999px; font-size:0.78rem;">
+            <option value="Concurso">Edital</option>
+            <option value="Base / Pós-Graduação">Base / Pós</option>
+          </select>
+          <button onclick="saveSessionTime()" title="Registrar tempo líquido nas métricas">Salvar sessão</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="difficult-banner">
+      Modo Dia Difícil ativo. Respire fundo: hoje basta cumprir um bloco gentil de 30 minutos (lei seca leve ou revisão curta). Qualquer avanço conta.
+    </div>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <button class="active" data-tab="inicio" onclick="switchTab('inicio')">Início</button>
+      <button data-tab="cronograma" onclick="switchTab('cronograma')">Plano de Estudos</button>
+      <button data-tab="revisoes" onclick="switchTab('revisoes')">Revisões</button>
+      <button data-tab="materiais" onclick="switchTab('materiais')">Materiais</button>
+      <button data-tab="duvidas" onclick="switchTab('duvidas')">Dúvidas</button>
+      <button data-tab="vademecum" onclick="switchTab('vademecum')">Vade Mecum</button>
+      <button data-tab="metricas" onclick="switchTab('metricas')">Métricas</button>
+      <button data-tab="simulados" onclick="switchTab('simulados')">Simulados</button>
+      <button data-tab="pos" onclick="switchTab('pos')">Pós-Graduação</button>
+      <button data-tab="calendario" onclick="switchTab('calendario')">Calendário</button>
+    </nav>
+
+    <!-- INÍCIO -->
+    <section id="tab-inicio" class="tab-panel active">
+      <!-- 1. Faixa espaçada: Modo Dia Difícil & Estudei hoje -->
+      <div class="mode-strip">
+        <div class="muted" id="todayDateLabel" style="font-weight:600;"></div>
+        <div class="inline-actions">
+          <button id="difficultBtn" onclick="toggleDifficultMode()">Modo Dia Difícil</button>
+          <button class="primary" onclick="markStudiedToday()">Estudei hoje</button>
+        </div>
+      </div>
+
+      <div id="celebrationBox" class="celebration" style="margin-bottom:16px;">
+        Parabéns, Bia! Mais um dia de constância registrada. Pequenos passos firmes constroem aprovações grandes.
+      </div>
+
+      <!-- 2. Mensagem do Dia -->
+      <div class="card secondary-widget" id="motivationCard" style="border-left: 5px solid var(--accent);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div class="stat-label">Mensagem do Dia</div>
+            <p id="motivationText" style="margin:6px 0 0; font-size:1.02rem; font-weight:600; color:var(--accent-strong);"></p>
+          </div>
+          <button onclick="nextMotivation()">Trocar frase</button>
+        </div>
+      </div>
+
+      <!-- 3. Plano de Hoje -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <h2 style="margin:0;">Plano de Hoje</h2>
+          <span class="pill" id="homeWeekBadge">Semana 1</span>
+        </div>
+        <div id="planOfDayContainer"></div>
+      </div>
+
+      <!-- 4. Resumo Rápido da Semana (com status das dúvidas) -->
+      <div class="card secondary-widget">
+        <h3 style="margin-bottom:12px;">Resumo Rápido da Semana</h3>
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-label">Constância</div>
+            <div class="stat-value" id="streakDisplay">0 dias</div>
+            <div class="stat-sub">Dias marcados com "Estudei hoje"</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tempo Líquido Total</div>
+            <div class="stat-value" id="homeTotalHours">0h 00m</div>
+            <div class="stat-sub">Sessões salvas + manuais</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Dúvidas</div>
+            <div class="stat-value" id="homePendingDoubts">0</div>
+            <div class="stat-sub" id="homeDoubtsSub">0 pendentes • 0 respondidas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Contagem Regressiva discreta no rodapé com setinhas -->
+      <div class="countdown-carousel-wrap secondary-widget">
+        <div class="countdown-carousel" aria-label="Contagem regressiva de provas">
+          <button class="carousel-arrow" onclick="shiftExamCarousel(-1)" title="Concurso anterior">‹</button>
+          <div class="countdown-carousel-info" id="examCarouselContent"></div>
+          <button class="carousel-arrow" onclick="shiftExamCarousel(1)" title="Próximo concurso">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRONOGRAMA -->
+    <section id="tab-cronograma" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px;">
+          <div style="flex:1; min-width:260px;">
+            <h2 style="margin-bottom:4px;">Plano de Estudos Semanal (Seg–Sex)</h2>
+            <p class="muted" style="margin:0;">Clique no nome da disciplina para abrir o Workspace (anexos, YouTube, dúvidas e questões). Fins de semana livres.</p>
+          </div>
+          <div style="min-width:260px;">
+            <label for="phaseSelect">Fase / Trilha Ativa</label>
+            <select id="phaseSelect" onchange="changePhase(this.value)">
+              <option value="fase1">Fase 1 — Base & Lei Seca (até 17/01/2027)</option>
+              <option value="fase2">Fase 2 — Analista PGE-BA (18/01 a 25/04/2027)</option>
+              <option value="fase3">Fase 3 — Trilha Integrada de Topo (PGE / DPE / TJ)</option>
+            </select>
+          </div>
+        </div>
+        <div class="inline-actions" style="margin-top:12px;">
+          <button onclick="shiftWeek(-1)">‹ Semana anterior</button>
+          <span class="pill" id="activeWeekLabel">Semana 1</span>
+          <button onclick="shiftWeek(1)">Próxima semana ›</button>
+          <button class="soft-accent" onclick="recalculateDelayedBlocks()" style="margin-left:auto;">Recalcular Atrasos</button>
+        </div>
+
+        <div id="phaseDescription" class="stat-box" style="margin:12px 0;"></div>
+        <div id="scheduleList"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h3 style="margin:0;">Checklist de Tópicos do Edital (Opcional)</h3>
+            <p class="muted" style="margin:2px 0 0;">Recolhido para manter a tela leve. Expanda se quiser usar os atalhos de Resumo Rápido e Mini-Simulado.</p>
+          </div>
+          <button id="toggleChecklistBtn" onclick="toggleChecklistDrawer()">Mostrar checklist opcional</button>
+        </div>
+        <div id="checklistDrawerBody" style="display:none; margin-top:14px;">
+          <div class="form-grid">
+            <div>
+              <label>Disciplina</label>
+              <input id="topicSubject" placeholder="Ex.: Direito Administrativo" />
+            </div>
+            <div>
+              <label>Tópico / Assunto</label>
+              <input id="topicTitle" placeholder="Ex.: Licitações — Modalidades e Dispensa" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="primary" onclick="addEditalTopic()">+ Adicionar Tópico</button>
+            </div>
+          </div>
+          <div id="editalTopicsList"></div>
+          <div id="topicPromptDrawer" class="prompt-drawer" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong id="topicPromptTitle">Prompt Pronto</strong>
+              <div class="inline-actions">
+                <button class="primary" onclick="copyTopicPrompt()">Copiar Prompt</button>
+                <button onclick="document.getElementById('topicPromptDrawer').style.display='none'">Fechar</button>
+              </div>
+            </div>
+            <textarea id="topicPromptText" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVISÕES -->
+    <section id="tab-revisoes" class="tab-panel">
+      <div class="card">
+        <h2>Revisão Espaçada (Ciclos)</h2>
+        <p class="muted">As revisões também aparecem integradas na sua semana. Aqui você acompanha e adiciona novos tópicos com base no termômetro de dificuldade.</p>
+        <div class="form-grid">
+          <div>
+            <label>Disciplina</label>
+            <input id="revSubject" placeholder="Ex.: Direito Administrativo" />
+          </div>
+          <div>
+            <label>Tópico / Lei</label>
+            <input id="revTopic" placeholder="Ex.: Poderes Administrativos" />
+          </div>
+          <div>
+            <label>Dificuldade</label>
+            <select id="revDifficulty">
+              <option value="Tranquilo">Tranquilo (revisão +14 dias)</option>
+              <option value="Médio" selected>Médio (revisão +7 dias)</option>
+              <option value="Difícil">Difícil (revisão +2 dias)</option>
+            </select>
+          </div>
+        </div>
+        <div class="inline-actions" style="justify-content:space-between; flex-wrap:wrap; margin-top:6px;">
+          <button class="primary" onclick="addRevision()">Adicionar ao ciclo de revisão</button>
+          <div class="inline-actions">
+            <button id="revFilterToday" onclick="setRevFilter('today')">Hoje</button>
+            <button id="revFilter7" onclick="setRevFilter('week')">Próx. 7 dias</button>
+            <button id="revFilterAll" class="active" onclick="setRevFilter('all')">Todas</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Disciplina / Tópico</th>
+                <th>Dificuldade</th>
+                <th>Próxima revisão</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="revisionTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIAIS -->
+    <section id="tab-materiais" class="tab-panel">
+      <div class="card">
+        <h2>Catálogo de Materiais & Rastreabilidade (Drive)</h2>
+        <p class="muted">Os arquivos pesados ficam salvos no seu Google Drive. Aqui você registra quando entrou no sistema, quando subiu ao Drive e suas atualizações de versão/leitura.</p>
+        <div class="form-grid">
+          <div>
+            <label>Disciplina</label>
+            <input id="matSubject" placeholder="Ex.: Direito Tributário" />
+          </div>
+          <div>
+            <label>Nome do Material / Aula</label>
+            <input id="matTitle" placeholder="Ex.: Aula 03 — ICMS e Reforma.pdf" />
+          </div>
+          <div>
+            <label>Tipo</label>
+            <select id="matType">
+              <option value="PDF">PDF</option>
+              <option value="Videoaula (YouTube)">Videoaula (YouTube)</option>
+              <option value="Resumo / Lei Seca">Resumo / Lei Seca</option>
+              <option value="Questões / Simulado">Questões / Simulado</option>
+            </select>
+          </div>
+          <div>
+            <label>Link (YouTube ou Google Drive)</label>
+            <input id="matUrl" placeholder="https://..." />
+          </div>
+          <div>
+            <label>Origem / Cursinho</label>
+            <select id="matSource">
+              <option value="Revisão Ensino Jurídico">Revisão Ensino Jurídico</option>
+              <option value="Gran Cursos">Gran Cursos</option>
+              <option value="VDE Concursos">VDE Concursos</option>
+              <option value="Legislação Destacada">Legislação Destacada</option>
+              <option value="CEJAS">CEJAS</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div>
+            <label>Nível / Profundidade</label>
+            <select id="matLevel">
+              <option value="Base / Nível Médio">Base / Nível Médio</option>
+              <option value="Intermediário / Analista">Intermediário / Analista</option>
+              <option value="Alto Nível / Carreira Jurídica">Alto Nível / Carreira Jurídica</option>
+              <option value="Revisão / Lei Seca">Revisão / Lei Seca</option>
+            </select>
+          </div>
+          <div class="wide-file-field">
+            <label>Arquivo do computador / celular (PDF, DOC, imagem)</label>
+            <input id="matFile" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" onchange="handleMatFileSelect(event)" />
+            <div class="muted" style="font-size:0.76rem; margin-top:3px;">Aviso: por limite do navegador, arquivos grandes não ficam salvos permanentemente ao fechar a aba — use o Google Drive para guardar o arquivo original.</div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Atualização / Nota inicial</label>
+          <input id="matNote" placeholder="Ex.: Li até a pág. 18; revisar súmula vinculante..." />
+        </div>
+        <button class="primary" onclick="addMaterial()">Registrar Material</button>
+
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Entrada no Sistema</th>
+                <th>Google Drive</th>
+                <th>Status</th>
+                <th>Atualizações</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="materialsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="matFilePreview" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>Backup & Sincronização (.json)</h3>
+        <p class="muted">Exporte seu arquivo <code>.json</code> para a pasta <strong>Central de Estudos</strong> no Google Drive. Ele guarda todo o histórico leve: tempos, páginas, dúvidas, respostas, materiais, atualizações e artigos do Vade Mecum.</p>
+        <div class="inline-actions">
+          <button class="primary" onclick="exportBackup()">Exportar Backup (.json)</button>
+          <button onclick="document.getElementById('importFile').click()">Importar Backup (.json)</button>
+          <input id="importFile" type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+          <span class="muted" id="backupStatus"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÚVIDAS -->
+    <section id="tab-duvidas" class="tab-panel">
+      <div class="card">
+        <h2>Caderno de Dúvidas</h2>
+        <p class="muted">Registre pontos que ficaram confusos (ex.: em Poderes Administrativos) para pesquisar ou colar a resposta depois que analisarmos.</p>
+        <div class="form-grid">
+          <div>
+            <label>Disciplina</label>
+            <input id="doubtSubject" placeholder="Ex.: Direito Administrativo" />
+          </div>
+          <div>
+            <label>Assunto / Artigo</label>
+            <input id="doubtTopic" placeholder="Ex.: Poderes Administrativos — Polícia" />
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="doubtStatus">
+              <option value="Pendente">Pendente</option>
+              <option value="Em análise">Em análise</option>
+              <option value="Respondida">Respondida</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Qual foi a dúvida?</label>
+          <textarea id="doubtQuestion" placeholder="Descreva exatamente o ponto que gerou dúvida..."></textarea>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Resposta / Esclarecimento (opcional)</label>
+          <textarea id="doubtAnswer" placeholder="Cole aqui a resposta analisada..."></textarea>
+        </div>
+        <button class="primary" onclick="addDoubt()">Salvar Dúvida</button>
+
+        <div id="doubtsList" style="margin-top:16px;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Diagnóstico de Erros & Análise</h3>
+          <p class="muted">Registre a questão que errou e o motivo para entender seu padrão e revisar melhor.</p>
+          <div class="form-grid">
+            <div>
+              <label>Disciplina</label>
+              <input id="errSubject" list="subjectsDatalist" placeholder="Ex.: Direito Tributário" />
+            </div>
+            <div>
+              <label>Motivo do erro</label>
+              <select id="errType">
+                <option value="Falta de atenção">Falta de atenção</option>
+                <option value="Dúvida no conceito">Dúvida no conceito</option>
+                <option value="Pegadinha">Pegadinha da banca</option>
+                <option value="Não conhecia a lei seca">Não conhecia a lei seca</option>
+              </select>
+            </div>
+          </div>
+          <label>Questão / Ponto que gerou o erro</label>
+          <textarea id="errQuestion" placeholder="Cole ou descreva a questão (ex.: em Tributário, imunidade vs. isenção)..."></textarea>
+          <div class="inline-actions" style="margin-top:8px;">
+            <button class="primary" onclick="addErrorEntry()">Salvar Erro</button>
+            <button class="soft-accent" onclick="generateErrorPrompt()">Copiar Prompt de Análise</button>
+          </div>
+          <div id="errorEntriesList" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Explicador de Lei Seca & Resumo Consolidado</h3>
+          <p class="muted">Cole um artigo ou trecho difícil para gerar um prompt de explicação simples — ou gere um resumo rápido reunindo todas as suas fontes.</p>
+          <div style="margin-bottom:8px;">
+            <label>Artigo / Referência</label>
+            <input id="lawExplainRef" placeholder="Ex.: Art. 37, § 6º, CF/88" />
+          </div>
+          <textarea id="lawExplainText" placeholder="Cole o artigo de lei seca ou trecho da apostila..."></textarea>
+          <div class="inline-actions" style="margin-top:8px;">
+            <button class="primary" onclick="generateLawExplanationPrompt()">Explicar Melhor (Copiar Prompt)</button>
+            <button class="soft-accent" onclick="generateAllSourcesSummaryPrompt()">Resumo de Todas as Fontes</button>
+          </div>
+          <div id="lawExplainPreview" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VADE MECUM -->
+    <section id="tab-vademecum" class="tab-panel">
+      <div class="card">
+        <h2>Vade Mecum Integrado</h2>
+        <p class="muted">Acompanhe sua leitura artigo por artigo. Diplomas com total oficial confirmado entram no percentual geral; os demais podem ter o total ajustado ou novos diplomas adicionados.</p>
+        <div class="stat-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Progresso Geral do Vade Mecum (artigos lidos)</strong>
+            <strong id="vmGlobalText">0 / 0 (0%)</strong>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="vmGlobalBar"></div></div>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div>
+            <label>Selecionar Diploma Legal</label>
+            <select id="vmLawSelect" onchange="renderVadeMecum()"></select>
+          </div>
+          <div>
+            <label>Buscar número de artigo</label>
+            <input id="vmSearchArt" type="number" placeholder="Ex.: 37" oninput="renderVadeMecum()" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button onclick="openAddLawModal()">+ Adicionar Lei / Estatuto</button>
+          </div>
+        </div>
+
+        <div id="vmLawHeader" class="stat-box" style="margin-top:10px;"></div>
+        <div class="stat-box" style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <strong>Lembretes de Atualização / Conferência Legal</strong>
+            <span class="muted" style="font-size:0.78rem;">Anote leis a conferir ou textos atualizados</span>
+          </div>
+          <div class="inline-actions">
+            <input id="vmAlertText" placeholder="Ex.: Conferir Lei 14.133/21 atualizada ou súmula nova..." style="flex:1; min-width:220px;" />
+            <button class="primary" onclick="addVmAlert()">+ Anotar</button>
+          </div>
+          <div id="vmAlertsList" style="margin-top:8px;"></div>
+        </div>
+        <div id="vmArticlesGrid" class="articles-grid"></div>
+        <div id="vmPagination" class="inline-actions" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- MÉTRICAS -->
+    <section id="tab-metricas" class="tab-panel">
+      <div class="card">
+        <h2>Métricas & Base</h2>
+        <p class="muted">Acompanhe seu tempo líquido, páginas lidas, assunto estudado e construção de base (com os editais como referência discreta).</p>
+
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-label">Tempo Líquido Estudado</div>
+            <div class="stat-value" id="metTotalTime">0h 00m</div>
+            <div class="stat-sub" id="metTotalPauses">Pausas acumuladas: 0h 00m</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total de Páginas Lidas</div>
+            <div class="stat-value" id="metTotalPages">0</div>
+            <div class="stat-sub">Soma de todos os registros</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sessões Registradas</div>
+            <div class="stat-value" id="metSessions">0</div>
+            <div class="stat-sub">Estudo + registros manuais</div>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:16px;">
+          <div>
+            <label>Disciplina</label>
+            <input id="logSubject" placeholder="Ex.: Direito Administrativo" />
+          </div>
+          <div>
+            <label>Assunto</label>
+            <input id="logTopic" placeholder="Ex.: Licitações e Contratos" />
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="logCategory">
+              <option value="Concurso">Concurso</option>
+              <option value="Pós-Graduação / Base">Pós-Graduação / Base</option>
+            </select>
+          </div>
+          <div>
+            <label>Minutos líquidos</label>
+            <input id="logMinutes" type="number" min="1" value="60" />
+          </div>
+          <div>
+            <label>Páginas lidas</label>
+            <input id="logPages" type="number" min="0" value="15" />
+          </div>
+        </div>
+        <button class="primary" onclick="addManualMetric()">Registrar Estudo / Páginas</button>
+
+        <div id="metricsBreakdown" style="margin-top:16px; overflow-x:auto;"></div>
+      </div>
+    </section>
+
+    <!-- SIMULADOS -->
+    <section id="tab-simulados" class="tab-panel">
+      <div class="card">
+        <h2>Registro Rápido de Exercícios</h2>
+        <p class="muted">Anote suas baterias de questões por matéria e assunto. Abaixo você vê seu % de acertos e horas líquidas acumuladas em cada disciplina.</p>
+        <datalist id="subjectsDatalist">
+          <option value="Direito Constitucional"></option>
+          <option value="Direito Administrativo"></option>
+          <option value="Língua Portuguesa"></option>
+          <option value="Direito Tributário"></option>
+          <option value="Direito Financeiro"></option>
+          <option value="Processo Civil"></option>
+          <option value="Direito Civil"></option>
+          <option value="Direito do Trabalho"></option>
+          <option value="Direito Penal"></option>
+          <option value="Processo Penal"></option>
+          <option value="Direito Digital / LGPD"></option>
+          <option value="Administração Pública"></option>
+          <option value="Raciocínio Lógico"></option>
+          <option value="Ética"></option>
+          <option value="Direitos Humanos / Igualdade Racial"></option>
+        </datalist>
+        <div class="form-grid">
+          <div>
+            <label>Data</label>
+            <input id="exDate" type="date" />
+          </div>
+          <div>
+            <label>Disciplina</label>
+            <input id="exSubject" list="subjectsDatalist" placeholder="Selecione ou digite..." />
+          </div>
+          <div>
+            <label>Assunto</label>
+            <input id="exTopic" placeholder="Ex.: Direitos Fundamentais" />
+          </div>
+          <div>
+            <label>Dificuldade</label>
+            <select id="exDifficulty">
+              <option value="Fácil">Fácil</option>
+              <option value="Médio" selected>Médio</option>
+              <option value="Difícil">Difícil</option>
+            </select>
+          </div>
+          <div>
+            <label>Questões feitas</label>
+            <input id="exTotal" type="number" min="1" value="10" oninput="syncExWrong()" />
+          </div>
+          <div>
+            <label>Acertos</label>
+            <input id="exCorrect" type="number" min="0" value="8" oninput="syncExWrong()" />
+          </div>
+          <div>
+            <label>Erros</label>
+            <input id="exWrong" type="number" min="0" value="2" />
+          </div>
+        </div>
+        <button class="primary" onclick="addQuickExercise()">Registrar Exercícios</button>
+
+        <h3 style="margin-top:18px; margin-bottom:4px;">Desempenho & Horas Líquidas por Disciplina</h3>
+        <p class="muted" style="margin:0 0 8px;">Gráficos atualizados automaticamente ao registrar exercícios ou salvar sessões no cronômetro.</p>
+        <div id="subjectStatsGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Registro de Simulados Completos</h2>
+        <p class="muted">Anote simulados completos, com nota líquida, tempo total e evolução visual.</p>
+        <div class="form-grid">
+          <div>
+            <label>Data</label>
+            <input id="simDate" type="date" />
+          </div>
+          <div>
+            <label>Concurso / Simulado</label>
+            <input id="simName" placeholder="Ex.: Simulado PGE-BA Domingo" />
+          </div>
+          <div>
+            <label>Nota líquida</label>
+            <input id="simScore" type="number" step="0.1" placeholder="Ex.: 78.5" />
+          </div>
+          <div>
+            <label>Tempo total (min)</label>
+            <input id="simMinutes" type="number" min="1" placeholder="Ex.: 240" />
+          </div>
+        </div>
+        <button class="primary" onclick="addSimulado()">Registrar Simulado</button>
+        <div id="simuladosEvolution" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- PÓS-GRADUAÇÃO -->
+    <section id="tab-pos" class="tab-panel">
+      <div class="card">
+        <h2>Pós-Graduação — Aulas, Materiais & Constância</h2>
+        <p class="muted">Organize suas aulas por curso, disciplina, assunto e PDF, mantendo seu ritmo visível sem misturar com os editais.</p>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="stat-box">
+            <div class="stat-label">Aulas Concluídas</div>
+            <div class="stat-value" id="posCompletedCount">0</div>
+            <div class="stat-sub" id="posTotalSub">de 0 registradas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Horas na Pós</div>
+            <div class="stat-value" id="posTotalHours">0h 00m</div>
+            <div class="stat-sub">Soma das aulas registradas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Dias Ativos na Pós</div>
+            <div class="stat-value" id="posActiveDays">0 dias</div>
+            <div class="stat-sub">Constância nas aulas</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label>Curso da Pós-Graduação</label>
+            <input id="posCourse" placeholder="Ex.: Pós em Direito Civil e Processo Civil" />
+          </div>
+          <div>
+            <label>Disciplina / Matéria</label>
+            <input id="posSubject" placeholder="Ex.: Processo Civil" />
+          </div>
+          <div>
+            <label>Aula (número ou título)</label>
+            <input id="posLesson" placeholder="Ex.: Aula 04" />
+          </div>
+          <div>
+            <label>Assunto</label>
+            <input id="posTopic" placeholder="Ex.: Jurisdição" />
+          </div>
+          <div>
+            <label>Data</label>
+            <input id="posDate" type="date" />
+          </div>
+          <div>
+            <label>Tempo estudado (min)</label>
+            <input id="posMinutes" type="number" min="0" value="60" />
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="posStatus">
+              <option value="Assistida / Concluída">Assistida / Concluída</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Trabalho / Artigo pendente">Trabalho / Artigo pendente</option>
+            </select>
+          </div>
+          <div>
+            <label>Identificação do PDF / Link do Drive</label>
+            <input id="posPdfUrl" placeholder="Ex.: PDF 04 ou link do Google Drive" />
+          </div>
+          <div class="wide-file-field">
+            <label>Importar PDF / Material da aula (computador ou celular)</label>
+            <input id="posPdfFile" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" onchange="handlePosFileSelect(event)" />
+            <div class="muted" style="font-size:0.76rem; margin-top:3px;">Aviso: por limite do navegador, arquivos grandes não ficam salvos permanentemente ao fechar a aba — use o Google Drive para guardar o arquivo original.</div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Observações rápidas</label>
+          <input id="posNotes" placeholder="Ex.: Pontos importantes para revisão ou prazo de entrega..." />
+        </div>
+        <div class="inline-actions">
+          <button class="primary" onclick="addPosEntry()">Registrar Aula da Pós</button>
+          <button class="soft-accent" onclick="copyPosSummary()">Copiar Resumo da Pós</button>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Curso / Disciplina</th>
+                <th>Aula & Assunto</th>
+                <th>Data</th>
+                <th>Tempo</th>
+                <th>Status</th>
+                <th>PDF / Ações</th>
+              </tr>
+            </thead>
+            <tbody id="posTableBody"></tbody>
+          </table>
+        </div>
+        <div id="posFilePreview" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- CALENDÁRIO -->
+    <section id="tab-calendario" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="margin:0;">Calendário 2026–2027 (Datas Importantes & Provas)</h2>
+            <p class="muted" style="margin:4px 0 0;">Datas oficiais consolidadas — com PGE-BA Analista em domingo, 25/04/2027. Adicione suas próprias datas ou novos editais abaixo.</p>
+          </div>
+          <button class="soft-accent" onclick="openAddExamModal()">+ Novo Edital</button>
+        </div>
+        <div class="cal-month-nav">
+          <button class="carousel-arrow" onclick="shiftCalMonth(-1)" title="Mês anterior">‹</button>
+          <strong id="calMonthTitle">Dezembro de 2026</strong>
+          <button class="carousel-arrow" onclick="shiftCalMonth(1)" title="Próximo mês">›</button>
+        </div>
+        <div class="cal-grid" id="calWeekdaysHeader">
+          <div class="cal-weekday">Dom</div>
+          <div class="cal-weekday">Seg</div>
+          <div class="cal-weekday">Ter</div>
+          <div class="cal-weekday">Qua</div>
+          <div class="cal-weekday">Qui</div>
+          <div class="cal-weekday">Sex</div>
+          <div class="cal-weekday">Sáb</div>
+        </div>
+        <div class="cal-grid" id="calMonthGrid"></div>
+        <div id="calSelectedDayInfo" class="stat-box" style="margin-bottom:14px; display:none;"></div>
+
+        <div class="stat-box" style="margin:14px 0;">
+          <h3 style="margin-top:0;">Adicionar Data Importante</h3>
+          <div class="form-grid">
+            <div>
+              <label>Data</label>
+              <input id="calDate" type="date" />
+            </div>
+            <div>
+              <label>Evento</label>
+              <input id="calEvent" placeholder="Ex.: Fim das inscrições" />
+            </div>
+            <div>
+              <label>Concurso / Categoria</label>
+              <input id="calExam" placeholder="Ex.: Concurso Banco" />
+            </div>
+            <div>
+              <label>Observação</label>
+              <input id="calNote" placeholder="Ex.: Taxa até 16/05" />
+            </div>
+          </div>
+          <button class="primary" onclick="addCalendarEvent()">Adicionar ao Calendário</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Evento</th>
+                <th>Concurso / Categoria</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody id="calendarBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- WORKSPACE MODAL -->
+  <div id="workspaceModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h2 id="wsTitle" style="margin:0;">Workspace da Disciplina</h2>
+        <button onclick="closeWorkspace()">Fechar</button>
+      </div>
+      <p class="muted" id="wsSubtitle" style="margin:4px 0 12px;"></p>
+
+      <div class="stat-box" style="margin-bottom:12px;">
+        <h3 style="margin-top:0;">Adicionar Arquivo ou Videoaula (YouTube)</h3>
+        <div class="form-grid">
+          <div>
+            <label>Título</label>
+            <input id="wsMatTitle" placeholder="Ex.: Aula 01 — Poderes" />
+          </div>
+          <div>
+            <label>Tipo</label>
+            <select id="wsMatType">
+              <option value="PDF">PDF / Resumo</option>
+              <option value="Videoaula (YouTube)">Videoaula (YouTube)</option>
+            </select>
+          </div>
+          <div>
+            <label>Link (opcional)</label>
+            <input id="wsMatUrl" placeholder="https://youtube.com/... ou Drive" />
+          </div>
+          <div>
+            <label>Origem / Cursinho</label>
+            <select id="wsMatSource">
+              <option value="Revisão Ensino Jurídico">Revisão Ensino Jurídico</option>
+              <option value="Gran Cursos">Gran Cursos</option>
+              <option value="VDE Concursos">VDE Concursos</option>
+              <option value="Legislação Destacada">Legislação Destacada</option>
+              <option value="CEJAS">CEJAS</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div>
+            <label>Nível / Profundidade</label>
+            <select id="wsMatLevel">
+              <option value="Base / Nível Médio">Base / Nível Médio</option>
+              <option value="Intermediário / Analista">Intermediário / Analista</option>
+              <option value="Alto Nível / Carreira Jurídica">Alto Nível / Carreira Jurídica</option>
+              <option value="Revisão / Lei Seca">Revisão / Lei Seca</option>
+            </select>
+          </div>
+          <div>
+            <label>Arquivo do computador / celular</label>
+            <input id="wsMatFile" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" onchange="handleWorkspaceFileSelect(event)" />
+          </div>
+        </div>
+        <div class="inline-actions">
+          <button class="primary" onclick="addWorkspaceMaterial()">Vincular ao bloco</button>
+          <button class="soft-accent" onclick="completeAllWorkspace()">Concluir todos os materiais e aulas</button>
+        </div>
+        <p class="muted" style="margin:8px 0 0; font-size:0.78rem;">Dica: ao selecionar um PDF ou imagem do aparelho, você já pode abrir e ler aqui dentro na mesma hora. (Por limite do navegador, o arquivo físico não vai dentro do backup .json — mas o registro e o nome ficam salvos.)</p>
+      </div>
+
+      <div id="wsMaterialsList" style="margin-bottom:14px;"></div>
+      <div id="wsFilePreview" style="margin-bottom:14px;"></div>
+      <div id="wsYoutubePreview" style="margin-bottom:14px;"></div>
+
+      <div class="stat-box">
+        <h3 style="margin-top:0;">Teve dúvida neste bloco?</h3>
+        <div class="form-grid">
+          <div>
+            <label>Assunto</label>
+            <input id="wsDoubtTopic" placeholder="Ex.: Poder de Polícia vs. Disciplinar" />
+          </div>
+          <div>
+            <label>Descrição da dúvida</label>
+            <input id="wsDoubtText" placeholder="Ex.: Qual a diferença na delegação?" />
+          </div>
+        </div>
+        <button onclick="addDoubtFromWorkspace()">Registrar no Caderno de Dúvidas</button>
+      </div>
+
+      <div class="stat-box" style="margin-top:12px;">
+        <h3 style="margin-top:0;">Questões deste bloco</h3>
+        <div class="form-grid">
+          <div>
+            <label>Questões feitas</label>
+            <input id="wsQTotal" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label>Acertos</label>
+            <input id="wsQCorrect" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label>Erros (automático ou manual)</label>
+            <input id="wsQWrong" type="number" min="0" placeholder="Auto" />
+          </div>
+        </div>
+        <button class="primary" onclick="saveWorkspaceQuestions()">Registrar questões do bloco</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD LAW MODAL -->
+  <div id="addLawModal" class="modal-backdrop">
+    <div class="modal" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">Adicionar Lei / Estatuto</h3>
+        <button onclick="closeAddLawModal()">Fechar</button>
+      </div>
+      <div style="margin-top:12px;">
+        <label>Nome da Lei</label>
+        <input id="newLawName" placeholder="Ex.: Estatuto da Criança e do Adolescente" />
+      </div>
+      <div style="margin-top:10px;">
+        <label>Eixo</label>
+        <input id="newLawAxis" placeholder="Ex.: Direitos Humanos" />
+      </div>
+      <div style="margin-top:10px;">
+        <label>Quantidade total de artigos</label>
+        <input id="newLawTotal" type="number" min="1" value="100" />
+      </div>
+      <div style="margin-top:14px;" class="inline-actions">
+        <button class="primary" onclick="saveNewLaw()">Salvar Lei</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD EXAM MODAL -->
+  <div id="addExamModal" class="modal-backdrop">
+    <div class="modal" style="max-width:520px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">Cadastrar Novo Edital</h3>
+        <button onclick="closeAddExamModal()">Fechar</button>
+      </div>
+      <p class="muted" style="margin:6px 0 12px;">O novo edital entra automaticamente nas contagens regressivas, no Calendário e no cruzamento de matérias em Métricas.</p>
+      <div class="form-grid">
+        <div>
+          <label>Nome do Concurso / Órgão</label>
+          <input id="examName" placeholder="Ex.: Banco do Brasil" />
+        </div>
+        <div>
+          <label>Banca (opcional)</label>
+          <input id="examBoard" placeholder="Ex.: Cesgranrio" />
+        </div>
+        <div>
+          <label>Data da Prova</label>
+          <input id="examDate" type="date" />
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <label>Matérias / Palavras-chave (separadas por vírgula)</label>
+        <input id="examSubjects" placeholder="Ex.: Português, Raciocínio Lógico, Direito Administrativo, Atualidades" />
+      </div>
+      <div style="margin-top:14px;" class="inline-actions">
+        <button class="primary" onclick="saveNewExam()">Salvar Edital</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "central_estudos_bia_v8";
+    const MOTIVATIONS = [
+      "A base bem feita hoje é o alicerce da sua aprovação amanhã. Um bloco de cada vez, Bia!",
+      "Constância vence intensidade: 2h bem feitas de segunda a sexta te levam longe.",
+      "Você não precisa decidir tudo hoje — apenas cumprir o próximo passo do seu plano.",
+      "Cada artigo lido no Vade Mecum é um tijolo a menos na parede até a posse.",
+      "Fins de semana livres recarregam a mente para render de verdade nos dias úteis."
+    ];
+
+    const EXAM_OVERLAP = {
+      "português": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "língua portuguesa": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "raciocínio lógico": ["GCM Salvador", "PGE-BA"],
+      "direito constitucional": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "constitucional": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "direito administrativo": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "administrativo": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "administração pública": ["EPPGG-BA", "PGE-BA"],
+      "gestão governamental": ["EPPGG-BA"],
+      "políticas públicas": ["EPPGG-BA"],
+      "planejamento": ["EPPGG-BA"],
+      "finanças públicas": ["EPPGG-BA", "PGE-BA"],
+      "direito financeiro": ["EPPGG-BA", "PGE-BA"],
+      "direito tributário": ["PGE-BA", "GCM Salvador"],
+      "tributário": ["PGE-BA", "GCM Salvador"],
+      "processo civil": ["PGE-BA"],
+      "direito civil": ["PGE-BA"],
+      "trabalho": ["PGE-BA"],
+      "empresarial": ["PGE-BA"],
+      "direito digital": ["EPPGG-BA", "PGE-BA"],
+      "lgpd": ["EPPGG-BA", "PGE-BA"],
+      "ética": ["EPPGG-BA", "GCM Salvador"],
+      "igualdade racial": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "antidiscriminatório": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "direitos humanos": ["EPPGG-BA", "GCM Salvador", "PGE-BA"],
+      "penal": ["GCM Salvador"],
+      "processo penal": ["GCM Salvador"],
+      "economia": ["EPPGG-BA"]
+    };
+
+    const PHASES = {
+      fase1: {
+        label: "Fase 1 — Base & Lei Seca (até 17/01/2027)",
+        desc: "Ritmo moderado de férias: consolidação da base comum (Português, Constitucional, Administrativo, Penal/Legislação local) com revisões curtas rumo à EPPGG (10/01) e GCM Salvador (17/01).",
+        blocks: [
+          { id: "f1-seg", day: "Segunda-feira", subject: "Direito Constitucional", topic: "Direitos Fundamentais + Art. 5º e Art. 37 CF", format: "PDF + Lei Seca", minutes: 120 },
+          { id: "f1-ter", day: "Terça-feira", subject: "Língua Portuguesa", topic: "Interpretação de Texto & Norma Padrão", format: "Videoaula + Questões", minutes: 120 },
+          { id: "f1-qua", day: "Quarta-feira", subject: "Direito Administrativo", topic: "Princípios, Poderes & Lei 14.133/2021", format: "PDF + Vade Mecum", minutes: 120 },
+          { id: "f1-qui", day: "Quinta-feira", subject: "Administração Pública & Políticas Públicas", topic: "Burocracia, Gerencialismo e Ciclo de Políticas", format: "PDF + Revisão", minutes: 120 },
+          { id: "f1-sex", day: "Sexta-feira", subject: "Revisão Semanal & Legislação Local", topic: "Igualdade Racial + Revisão de Pontos Difíceis", format: "Revisão Espaçada + Discursiva", minutes: 120 }
+        ]
+      },
+      fase2: {
+        label: "Fase 2 — Analista PGE-BA (18/01 a 25/04/2027)",
+        desc: "Volta ao trabalho (2h–3h por dia útil): foco principal no edital de Analista Jurídico da PGE-BA (25/04/2027), com discursiva semanal e revisões espaçadas integradas.",
+        blocks: [
+          { id: "f2-seg", day: "Segunda-feira", subject: "Direito Administrativo", topic: "Atos, Contratos, Licitações & Improbidade", format: "PDF + Vade Mecum + Revisão", minutes: 150 },
+          { id: "f2-ter", day: "Terça-feira", subject: "Processo Civil", topic: "Fazenda Pública, Execução Fiscal & Precedentes", format: "PDF + Questões", minutes: 150 },
+          { id: "f2-qua", day: "Quarta-feira", subject: "Direito Tributário & Financeiro", topic: "Sistema Tributário, Reforma & LRF", format: "PDF + Lei Seca", minutes: 150 },
+          { id: "f2-qui", day: "Quinta-feira", subject: "Trabalho, Digital & Antidiscriminatório", topic: "LGPD, CLT e Estatutos de Igualdade", format: "Videoaula + Dúvidas", minutes: 150 },
+          { id: "f2-sex", day: "Sexta-feira", subject: "Revisão Espaçada & Discursiva", topic: "Pontos Difíceis/Parciais + Redação (20–30 linhas)", format: "Revisão + Prática", minutes: 150 }
+        ]
+      },
+      fase3: {
+        label: "Fase 3 — Trilha Integrada de Topo (PGE / DPE / TJ)",
+        desc: "Sem precisar escolher uma única carreira: base integrada de alto nível comum à Procuradoria, Defensoria Pública e Magistratura, mantendo os três caminhos abertos.",
+        blocks: [
+          { id: "f3-seg", day: "Segunda-feira", subject: "Constitucional & Administrativo Aprofundado", topic: "Controle de Constitucionalidade, Intervenção e Controle Externo", format: "Doutrina + Lei Seca", minutes: 150 },
+          { id: "f3-ter", day: "Terça-feira", subject: "Processo Civil & Tutela Coletiva", topic: "Precedentes Vinculantes, ACP, MS & Execução", format: "PDF + Jurisprudência", minutes: 150 },
+          { id: "f3-qua", day: "Quarta-feira", subject: "Civil, Empresarial & Direitos Humanos", topic: "Obrigações, Resp. Civil & Sistema Interamericano", format: "Doutrina + Vade Mecum", minutes: 150 },
+          { id: "f3-qui", day: "Quinta-feira", subject: "Penal / Processo Penal & Tributário / Financeiro", topic: "Alternância semanal entre eixo penal e eixo fiscal", format: "PDF + Caderno de Dúvidas", minutes: 150 },
+          { id: "f3-sex", day: "Sexta-feira", subject: "Revisão & Prática de 2ª Fase", topic: "Pontos Difíceis + Discursiva / Peça / Parecer", format: "Revisão + Escrita Jurídica", minutes: 150 }
+        ]
+      }
+    };
+
+    const DEFAULT_LAWS = [
+      { id: "cf88", name: "Constituição Federal de 1988 (Corpo Permanente)", axis: "Constitucional", total: 250, read: [] },
+      { id: "cc", name: "Código Civil (Lei 10.406/2002)", axis: "Civil", total: 2046, read: [] },
+      { id: "cpc", name: "Código de Processo Civil (Lei 13.105/2015)", axis: "Processo Civil", total: 1072, read: [] },
+      { id: "clt", name: "CLT (Dec.-Lei 5.452/1943)", axis: "Trabalho", total: 922, read: [] },
+      { id: "cp", name: "Código Penal (Dec.-Lei 2.848/1940)", axis: "Penal", total: 361, read: [] },
+      { id: "cpp", name: "Código de Processo Penal (Dec.-Lei 3.689/1941)", axis: "Processo Penal", total: 811, read: [] },
+      { id: "lindb", name: "LINDB (Dec.-Lei 4.657/1942)", axis: "Administrativo", total: 30, read: [] },
+      { id: "licitacoes", name: "Lei de Licitações (Lei 14.133/2021)", axis: "Administrativo", total: 194, read: [] },
+      { id: "improbidade", name: "Lei de Improbidade (Lei 8.429/1992)", axis: "Administrativo", total: 25, read: [] },
+      { id: "lai", name: "Lei de Acesso à Informação (Lei 12.527/2011)", axis: "Administrativo", total: 47, read: [] },
+      { id: "lgpd", name: "LGPD (Lei 13.709/2018)", axis: "Digital", total: 65, read: [] },
+      { id: "lrf", name: "LRF (LC 101/2000)", axis: "Financeiro", total: 75, read: [] },
+      { id: "lei6677", name: "Estatuto dos Servidores BA (Lei 6.677/1994)", axis: "Estadual BA", total: 266, read: [] },
+      { id: "lei12209", name: "Processo Administrativo BA (Lei 12.209/2011)", axis: "Estadual BA", total: 215, read: [] },
+      { id: "gcm13022", name: "Estatuto Geral das Guardas (Lei 13.022/2014)", axis: "GCM", total: 23, read: [] },
+      { id: "igualdade", name: "Estatuto da Igualdade Racial (Lei 12.288/2010)", axis: "Direitos Humanos", total: 65, read: [] },
+      { id: "mariapenha", name: "Lei Maria da Penha (Lei 11.340/2006)", axis: "Direitos Humanos", total: 46, read: [] }
+    ];
+
+    const CALENDAR_EVENTS = [
+      { date: "05/01/2027", event: "Cartão de Confirmação de Inscrição (CCI)", exam: "EPPGG-BA", note: "Consulta no site da Cesgranrio" },
+      { date: "10/01/2027", event: "Provas Objetivas e Discursiva", exam: "EPPGG-BA", note: "Manhã: Gerais + Discursiva (3h30) • Tarde: Específicos (3h30)" },
+      { date: "11/01/2027", event: "Gabarito preliminar e caderno de questões", exam: "EPPGG-BA", note: "Recursos em 12 e 13/01/2027" },
+      { date: "17/01/2027", event: "Prova Objetiva", exam: "GCM Salvador", note: "Domingo — Salvador/BA" },
+      { date: "19/01/2027", event: "Fim das férias do trabalho", exam: "Rotina", note: "Retorno ao ritmo de 2h–3h por dia útil" },
+      { date: "17/02/2027", event: "Resultado preliminar das objetivas", exam: "EPPGG-BA", note: "Publicação DOE-BA / Cesgranrio" },
+      { date: "17/03/2027", event: "Resultado definitivo objetivas / preliminar discursiva", exam: "EPPGG-BA", note: "Recursos em 18 e 19/03/2027" },
+      { date: "13/04/2027", event: "Convocação Títulos / Perícia / Heteroidentificação", exam: "EPPGG-BA", note: "Envio de títulos: 14 a 16/04/2027" },
+      { date: "24/04/2027", event: "Prova de Procurador do Estado (referência)", exam: "PGE-BA Procurador", note: "Sábado — Edital SAEB nº 05/2026" },
+      { date: "25/04/2027", event: "Provas de Analista e Assistente de Procuradoria", exam: "PGE-BA Analista", note: "Domingo — Edital SAEB nº 06/2026" },
+      { date: "01/06/2027", event: "Resultado Final e Homologação", exam: "EPPGG-BA", note: "Previsão oficial Anexo II" }
+    ];
+
+
+    const WEEKLY_ROTATION = {
+      fase1: [
+        null, // Semana 1 usa os blocos originais da fase1
+        [
+          { id: "f1-seg", day: "Segunda-feira", subject: "Direito Constitucional", topic: "Organização do Estado & Repartição de Competências", format: "PDF + Lei Seca", minutes: 120 },
+          { id: "f1-ter", day: "Terça-feira", subject: "Língua Portuguesa", topic: "Coesão, Coerência & Reescrita de Frases", format: "Videoaula + Questões", minutes: 120 },
+          { id: "f1-qua", day: "Quarta-feira", subject: "Direito Administrativo", topic: "Atos Administrativos, Contratos & Improbidade", format: "PDF + Vade Mecum", minutes: 120 },
+          { id: "f1-qui", day: "Quinta-feira", subject: "Administração Pública & Políticas Públicas", topic: "Governança, Compliance e Indicadores de Gestão", format: "PDF + Revisão", minutes: 120 },
+          { id: "f1-sex", day: "Sexta-feira", subject: "Revisão Semanal & Legislação Local", topic: "Estatuto dos Servidores BA + Revisão de Pontos Difíceis", format: "Revisão Espaçada + Questões", minutes: 120 }
+        ],
+        [
+          { id: "f1-seg", day: "Segunda-feira", subject: "Direito Constitucional", topic: "Poder Legislativo, Processo Legislativo & Controle", format: "PDF + Lei Seca", minutes: 120 },
+          { id: "f1-ter", day: "Terça-feira", subject: "Raciocínio Lógico", topic: "Proposições, Equivalências & Tabelas-Verdade", format: "Videoaula + Questões", minutes: 120 },
+          { id: "f1-qua", day: "Quarta-feira", subject: "Direito Administrativo", topic: "Serviços Públicos, Responsabilidade Civil & Bens", format: "PDF + Vade Mecum", minutes: 120 },
+          { id: "f1-qui", day: "Quinta-feira", subject: "Ética & Direito Digital", topic: "Ética no Serviço Público + Fundamentos da LGPD", format: "PDF + Revisão", minutes: 120 },
+          { id: "f1-sex", day: "Sexta-feira", subject: "Revisão Semanal & Discursiva", topic: "Revisão Geral do Ciclo + Redação Curta (20 linhas)", format: "Revisão + Escrita", minutes: 120 }
+        ]
+      ],
+      fase2: [
+        null,
+        [
+          { id: "f2-seg", day: "Segunda-feira", subject: "Direito Administrativo", topic: "Servidores Públicos (Lei 6.677/94) & Processo Adm. BA", format: "PDF + Vade Mecum + Revisão", minutes: 150 },
+          { id: "f2-ter", day: "Terça-feira", subject: "Processo Civil", topic: "Tutela Provisória, Recursos & Coisa Julgada", format: "PDF + Questões", minutes: 150 },
+          { id: "f2-qua", day: "Quarta-feira", subject: "Direito Tributário & Financeiro", topic: "Crédito Tributário, Garantias & Orçamento Público", format: "PDF + Lei Seca", minutes: 150 },
+          { id: "f2-qui", day: "Quinta-feira", subject: "Trabalho, Digital & Antidiscriminatório", topic: "Responsabilidade na CLT + Segurança Digital", format: "Videoaula + Dúvidas", minutes: 150 },
+          { id: "f2-sex", day: "Sexta-feira", subject: "Revisão Espaçada & Discursiva", topic: "Caderno de Erros + Discursiva PGE-BA", format: "Revisão + Prática", minutes: 150 }
+        ]
+      ],
+      fase3: [
+        null,
+        [
+          { id: "f3-seg", day: "Segunda-feira", subject: "Constitucional & Administrativo Aprofundado", topic: "Direitos Sociais, Remédios Constitucionais & Terceiro Setor", format: "Doutrina + Lei Seca", minutes: 150 },
+          { id: "f3-ter", day: "Terça-feira", subject: "Processo Civil & Tutela Coletiva", topic: "Ação Popular, Mandado de Injunção & Cumprimento", format: "PDF + Jurisprudência", minutes: 150 },
+          { id: "f3-qua", day: "Quarta-feira", subject: "Civil, Empresarial & Direitos Humanos", topic: "Contratos, Direito de Empresa & Tratados Internacionais", format: "Doutrina + Vade Mecum", minutes: 150 },
+          { id: "f3-qui", day: "Quinta-feira", subject: "Penal / Processo Penal & Tributário / Financeiro", topic: "Teoria do Crime, Provas & Execução Fiscal", format: "PDF + Caderno de Dúvidas", minutes: 150 },
+          { id: "f3-sex", day: "Sexta-feira", subject: "Revisão & Prática de 2ª Fase", topic: "Pontos Difíceis + Parecer / Peça Processual", format: "Revisão + Escrita Jurídica", minutes: 150 }
+        ]
+      ]
+    };
+
+    function getActiveWeekBlocks() {
+      const phaseObj = PHASES[state.phase];
+      const rot = WEEKLY_ROTATION[state.phase] || [];
+      const wIdx = ((state.weekNumber || 1) - 1) % Math.max(1, rot.length);
+      return rot[wIdx] || phaseObj.blocks;
+    }
+
+    function blockKey(id) {
+      return `w${state.weekNumber || 1}_${id}`;
+    }
+
+    function defaultState() {
+      return {
+        theme: "light",
+        palette: "lilac",
+        fontSize: 16,
+        difficultMode: false,
+        phase: "fase1",
+        streakDays: [],
+        blockStatus: {}, // id -> { status, difficulty, note }
+        revisions: [],
+        materials: [],
+        doubts: [],
+        laws: JSON.parse(JSON.stringify(DEFAULT_LAWS)),
+        metrics: [], // { date, subject, category, minutes, pages }
+        customEvents: [],
+        customExams: [], // { id, name, board, date, keywords: [] }
+        motivationIdx: 0,
+        vmPage: 1,
+        examCarouselIdx: 0,
+        weekNumber: 1,
+        revFilter: "all",
+        editalTopics: [],
+        simulados: [],
+        vmAlerts: [],
+        errorNotebook: [],
+        exercises: [],
+        posEntries: [],
+        calYear: 2026,
+        calMonth: 11,
+        lastUndo: null
+      };
+    }
+
+    let state = loadState();
+    let activeWorkspaceId = null;
+    const sessionFileUrls = {}; // id -> { url, name, mime }
+
+    // Dual Timer State
+    let studySeconds = 0;
+    let pauseSeconds = 0;
+    let isPaused = false;
+    setInterval(() => {
+      if (isPaused) {
+        pauseSeconds++;
+      } else {
+        studySeconds++;
+      }
+      updateTimerDisplays();
+    }, 1000);
+
+    function formatHMS(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function formatHM(totalMinutes) {
+      const h = Math.floor(totalMinutes / 60);
+      const m = Math.round(totalMinutes % 60);
+      return `${h}h ${String(m).padStart(2, "0")}m`;
+    }
+
+    function updateTimerDisplays() {
+      document.getElementById("studyTimerDisplay").textContent = formatHMS(studySeconds);
+      document.getElementById("pauseTimerDisplay").textContent = formatHMS(pauseSeconds);
+      document.getElementById("pauseTimerWrap").style.display = isPaused || pauseSeconds > 0 ? "inline" : "none";
+    }
+
+    function toggleStudyPause() {
+      isPaused = !isPaused;
+      document.getElementById("togglePauseBtn").textContent = isPaused ? "Retomar Estudo" : "Pausar";
+      updateTimerDisplays();
+    }
+
+    function saveSessionTime() {
+      const mins = Math.max(1, Math.round(studySeconds / 60));
+      const pauseMins = Math.round(pauseSeconds / 60);
+      const blocks = getActiveWeekBlocks();
+      const todayIdx = new Date().getDay();
+      const mapIdx = todayIdx >= 1 && todayIdx <= 5 ? todayIdx - 1 : 0;
+      const blk = blocks[mapIdx];
+      const catEl = document.getElementById("timerCatSelect");
+      const category = catEl ? catEl.value : "Concurso";
+      state.metrics.unshift({
+        date: new Date().toLocaleDateString("pt-BR"),
+        subject: blk?.subject || "Estudo Geral",
+        topic: blk?.topic || "Sessão livre",
+        category,
+        minutes: mins,
+        pauseMinutes: pauseMins,
+        pages: 0,
+        qTotal: 0,
+        qCorrect: 0
+      });
+      studySeconds = 0;
+      pauseSeconds = 0;
+      isPaused = false;
+      document.getElementById("togglePauseBtn").textContent = "Pausar";
+      updateTimerDisplays();
+      saveState();
+      renderMetrics();
+      renderSubjectStats();
+      renderHome();
+      alert(`Sessão salva! ${mins} min líquidos • ${pauseMins} min de pausa.`);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyAppearance() {
+      document.body.setAttribute("data-theme", state.theme);
+      document.body.setAttribute("data-palette", state.palette);
+      document.documentElement.style.setProperty("--font-scale", state.fontSize + "px");
+      document.body.classList.toggle("difficult-mode", state.difficultMode);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("paletteBtn").textContent = state.palette === "barbie" ? "Cor: Rosa Barbie" : "Cor: Lilás";
+      document.getElementById("difficultBtn").textContent = state.difficultMode ? "Sair do Dia Difícil" : "Modo Dia Difícil";
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyAppearance();
+    }
+
+    function togglePalette() {
+      state.palette = state.palette === "barbie" ? "lilac" : "barbie";
+      saveState();
+      applyAppearance();
+    }
+
+    function adjustFont(dir) {
+      if (dir === 0) state.fontSize = 16;
+      else state.fontSize = Math.min(24, Math.max(13, state.fontSize + dir));
+      saveState();
+      applyAppearance();
+    }
+
+    function toggleDifficultMode() {
+      state.difficultMode = !state.difficultMode;
+      saveState();
+      applyAppearance();
+      renderHome();
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.getElementById("tab-" + name).classList.add("active");
+    }
+
+    function daysUntil(dateStr) {
+      const [d, m, y] = dateStr.split("/").map(Number);
+      const target = new Date(y, m - 1, d);
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      return diff >= 0 ? `${diff} dias` : "Realizada";
+    }
+
+    function getOverlapBadges(subject) {
+      const lower = (subject || "").toLowerCase();
+      const found = new Set();
+      Object.keys(EXAM_OVERLAP).forEach(k => {
+        if (lower.includes(k)) EXAM_OVERLAP[k].forEach(e => found.add(e));
+      });
+      (state.customExams || []).forEach(ex => {
+        if ((ex.keywords || []).some(kw => kw && lower.includes(kw.toLowerCase()))) {
+          found.add(ex.name);
+        }
+      });
+      return found.size ? Array.from(found) : ["Base / Pós-Graduação"];
+    }
+
+    function nextMotivation() {
+      state.motivationIdx = ((state.motivationIdx || 0) + 1) % MOTIVATIONS.length;
+      saveState();
+      renderHome();
+    }
+
+    function getAllExamsForCarousel() {
+      const baseCards = [
+        { name: "EPPGG-BA", date: "10/01/2027" },
+        { name: "GCM Salvador", date: "17/01/2027" },
+        { name: "PGE-BA Analista", date: "25/04/2027" }
+      ];
+      const customCards = (state.customExams || []).map(e => ({
+        name: e.name,
+        date: e.date
+      }));
+      return [...baseCards, ...customCards];
+    }
+    function shiftExamCarousel(delta) {
+      const list = getAllExamsForCarousel();
+      state.examCarouselIdx = ((state.examCarouselIdx || 0) + delta + list.length) % list.length;
+      saveState();
+      renderExamCountdowns();
+    }
+    function renderExamCountdowns() {
+      const box = document.getElementById("examCarouselContent");
+      if (!box) return;
+      const list = getAllExamsForCarousel();
+      const idx = (state.examCarouselIdx || 0) % list.length;
+      const item = list[idx];
+      box.innerHTML = `
+        <div class="cd-name">${item.name}</div>
+        <div class="cd-days">${daysUntil(item.date)}</div>
+        <div class="cd-date">Prova: ${item.date} (${idx + 1}/${list.length})</div>
+      `;
+    }
+
+    function renderHome() {
+      const now = new Date();
+      document.getElementById("todayDateLabel").textContent = now.toLocaleDateString("pt-BR", {
+        weekday: "long", day: "2-digit", month: "long", year: "numeric"
+      });
+      renderExamCountdowns();
+      const motEl = document.getElementById("motivationText");
+      if (motEl) motEl.textContent = MOTIVATIONS[(state.motivationIdx || 0) % MOTIVATIONS.length];
+
+      const phaseObj = PHASES[state.phase];
+      const dow = now.getDay();
+      const idx = dow >= 1 && dow <= 5 ? dow - 1 : 0;
+      const block = getActiveWeekBlocks()[idx];
+      const st = state.blockStatus[blockKey(block.id)] || { status: "Pendente", difficulty: "", note: "" };
+      const container = document.getElementById("planOfDayContainer");
+
+      if (state.difficultMode) {
+        container.innerHTML = `
+          <div class="day-row">
+            <div>
+              <span class="pill">Meta Gentil • 30 min</span>
+              <div class="clickable-title" style="margin-top:6px;" onclick="openWorkspace('${block.id}')">${block.subject}</div>
+              <div class="muted">${block.topic} — apenas leitura leve ou revisão curta hoje.</div>
+            </div>
+            <button class="primary" onclick="openWorkspace('${block.id}')">Abrir Workspace</button>
+          </div>
+        `;
+      } else {
+        const badges = getOverlapBadges(block.subject).map(b => `<span class="pill">${b}</span>`).join(" ");
+        container.innerHTML = `
+          <div class="day-row">
+            <div>
+              <div style="margin-bottom:4px;">${badges} <span class="pill warn">${st.status}</span></div>
+              <div class="clickable-title" onclick="openWorkspace('${block.id}')">${block.day} — ${block.subject} (${block.minutes} min)</div>
+              <div class="muted">${block.topic} • Formato: ${block.format}</div>
+            </div>
+            <div class="inline-actions">
+              <button class="primary" onclick="openWorkspace('${block.id}')">Abrir Workspace</button>
+              <button onclick="setBlockStatus('${block.id}', 'Concluído')">Concluir</button>
+              <button onclick="setBlockStatus('${block.id}', 'Parcial')">Parcial</button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("streakDisplay").textContent = `${state.streakDays.length} dias`;
+      const totalMin = state.metrics.reduce((acc, m) => acc + (Number(m.minutes) || 0), 0);
+      document.getElementById("homeTotalHours").textContent = formatHM(totalMin);
+      const pendCount = state.doubts.filter(d => d.status !== "Respondida").length;
+      const respCount = state.doubts.filter(d => d.status === "Respondida").length;
+      document.getElementById("homePendingDoubts").textContent = pendCount;
+      const subEl = document.getElementById("homeDoubtsSub");
+      if (subEl) subEl.textContent = `${pendCount} pendentes • ${respCount} respondidas`;
+      const wb = document.getElementById("homeWeekBadge");
+      if (wb) wb.textContent = `Semana ${state.weekNumber || 1}`;
+    }
+
+    function markStudiedToday() {
+      const today = new Date().toLocaleDateString("pt-BR");
+      if (!state.streakDays.includes(today)) {
+        state.streakDays.push(today);
+        saveState();
+      }
+      const box = document.getElementById("celebrationBox");
+      box.classList.add("show");
+      renderHome();
+    }
+
+    function changePhase(val) {
+      state.phase = val;
+      saveState();
+      renderSchedule();
+      renderHome();
+    }
+
+    function renderSchedule() {
+      document.getElementById("phaseSelect").value = state.phase;
+      const phaseObj = PHASES[state.phase];
+      document.getElementById("phaseDescription").innerHTML = `<strong>${phaseObj.label}</strong><div class="muted">${phaseObj.desc}</div>`;
+      const list = document.getElementById("scheduleList");
+      list.innerHTML = getActiveWeekBlocks().map(b => {
+        const st = state.blockStatus[blockKey(b.id)] || { status: "Pendente", difficulty: "", note: "" };
+        return `
+          <div class="day-row">
+            <div style="flex:1; min-width:220px;">
+              <div class="clickable-title" onclick="openWorkspace('${b.id}')">${b.day}: ${b.subject}</div>
+              <div class="muted">${b.topic} • ${b.format} • ${b.minutes} min</div>
+              ${st.note ? `<div class="muted" style="margin-top:4px;"><em>Nota:</em> ${st.note}</div>` : ""}
+            </div>
+            <div class="inline-actions">
+              <span class="pill ${st.status === 'Parcial' ? 'warn' : ''}">${st.status}</span>
+              <select style="width:auto;" onchange="setBlockDifficulty('${b.id}', this.value)">
+                <option value="">Dificuldade...</option>
+                <option value="Tranquilo" ${st.difficulty === "Tranquilo" ? "selected" : ""}>Tranquilo</option>
+                <option value="Médio" ${st.difficulty === "Médio" ? "selected" : ""}>Médio</option>
+                <option value="Difícil" ${st.difficulty === "Difícil" ? "selected" : ""}>Difícil</option>
+              </select>
+              <button class="soft-accent" onclick="setBlockStatus('${b.id}', 'Concluído')">Concluir</button>
+              <button onclick="setBlockStatus('${b.id}', 'Parcial')">Parcial</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function scheduleAutoRevisions(block) {
+      if (!block) return;
+      const now = new Date();
+      [
+        { days: 7, label: "7d" },
+        { days: 15, label: "15d" },
+        { days: 30, label: "30d" }
+      ].forEach((c, i) => {
+        const exists = state.revisions.some(r => r.topic === block.topic && r.cycle === c.label);
+        if (!exists) {
+          const dt = new Date(now);
+          dt.setDate(dt.getDate() + c.days);
+          state.revisions.unshift({
+            id: `r${c.label}-${Date.now()}-${i}`,
+            subject: block.subject,
+            topic: block.topic,
+            difficulty: `Automática (${c.label})`,
+            cycle: c.label,
+            nextDate: dt.toLocaleDateString("pt-BR"),
+            status: "Agendada"
+          });
+        }
+      });
+    }
+
+    function setBlockStatus(id, status) {
+      const k = blockKey(id);
+      if (!state.blockStatus[k]) state.blockStatus[k] = { status: "Pendente", difficulty: "", note: "" };
+      state.blockStatus[k].status = status;
+      if (status === "Concluído") {
+        const b = findBlockById(id);
+        scheduleAutoRevisions(b);
+      }
+      saveState();
+      renderSchedule();
+      renderRevisions();
+      renderHome();
+    }
+
+    function setBlockDifficulty(id, diff) {
+      const k = blockKey(id);
+      if (!state.blockStatus[k]) state.blockStatus[k] = { status: "Pendente", difficulty: "", note: "" };
+      state.blockStatus[k].difficulty = diff;
+      const note = prompt("Nota rápida sobre esse bloco (opcional):", state.blockStatus[k].note || "");
+      if (note !== null) state.blockStatus[k].note = note;
+      saveState();
+      renderSchedule();
+      renderHome();
+    }
+
+    // Workspace Modal
+    function findBlockById(id) {
+      const activeFound = getActiveWeekBlocks().find(b => b.id === id);
+      if (activeFound) return activeFound;
+      for (const p of Object.values(PHASES)) {
+        const found = p.blocks.find(b => b.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function openWorkspace(id) {
+      const b = findBlockById(id);
+      if (!b) return;
+      activeWorkspaceId = id;
+      document.getElementById("wsTitle").textContent = `${b.subject} — ${b.day}`;
+      document.getElementById("wsSubtitle").textContent = `${b.topic} • ${b.format}`;
+      renderWorkspaceMaterials();
+      document.getElementById("workspaceModal").classList.add("open");
+    }
+
+    function closeWorkspace() {
+      document.getElementById("workspaceModal").classList.remove("open");
+      document.getElementById("wsYoutubePreview").innerHTML = "";
+      document.getElementById("wsFilePreview").innerHTML = "";
+    }
+
+    function handleWorkspaceFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const titleInput = document.getElementById("wsMatTitle");
+      if (!titleInput.value.trim()) titleInput.value = file.name;
+    }
+
+    function handleMatFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const titleInput = document.getElementById("matTitle");
+      if (!titleInput.value.trim()) titleInput.value = file.name;
+    }
+
+    function previewLocalFile(id) {
+      const fileData = sessionFileUrls[id];
+      const box = document.getElementById("wsFilePreview");
+      if (!fileData) {
+        alert("Este arquivo foi adicionado em outra sessão. Para ler novamente aqui dentro, selecione-o de novo pelo botão de arquivo.");
+        return;
+      }
+      if (fileData.mime.includes("pdf")) {
+        box.innerHTML = `<div class="stat-box"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong>Lendo: ${fileData.name}</strong><button onclick="document.getElementById('wsFilePreview').innerHTML=''">Fechar leitura</button></div><iframe src="${fileData.url}" width="100%" height="480" style="border:1px solid var(--border); border-radius:10px; background:#fff;"></iframe></div>`;
+      } else if (fileData.mime.startsWith("image/")) {
+        box.innerHTML = `<div class="stat-box"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong>Visualizando: ${fileData.name}</strong><button onclick="document.getElementById('wsFilePreview').innerHTML=''">Fechar</button></div><img src="${fileData.url}" style="max-width:100%; border-radius:10px;" /></div>`;
+      } else {
+        box.innerHTML = `<div class="stat-box"><strong>${fileData.name}</strong> — <a href="${fileData.url}" target="_blank" style="color:var(--accent-strong); font-weight:700;">Abrir arquivo no navegador</a></div>`;
+      }
+    }
+
+    function getYoutubeEmbed(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    function renderWorkspaceMaterials() {
+      const b = findBlockById(activeWorkspaceId);
+      if (!b) return;
+      const items = state.materials.filter(m => m.subject.toLowerCase() === b.subject.toLowerCase());
+      const box = document.getElementById("wsMaterialsList");
+      if (!items.length) {
+        box.innerHTML = `<p class="muted">Nenhum material vinculado ainda a ${b.subject}.</p>`;
+        return;
+      }
+      box.innerHTML = items.map(m => {
+        const embed = getYoutubeEmbed(m.url);
+        return `
+          <div class="day-row">
+            <div>
+              <strong>${m.title}</strong> <span class="pill">${m.type}</span> ${m.source ? `<span class="pill">${m.source}</span>` : ""} ${m.level ? `<span class="pill warn">${m.level}</span>` : ""} <span class="pill ${m.status === 'Concluído' ? '' : 'warn'}">${m.status}</span>
+              <div class="muted">Entrada: ${m.createdAt}</div>
+            </div>
+            <div class="inline-actions">
+              ${sessionFileUrls[m.id] ? `<button class="soft-accent" onclick="previewLocalFile('${m.id}')">Ler aqui</button>` : ""}
+              ${embed ? `<button onclick="previewYT('${embed}')">Assistir aqui</button>` : ""}
+              ${m.url && !embed ? `<a class="btn" href="${m.url}" target="_blank" style="text-decoration:none;">Abrir link</a>` : ""}
+              <button onclick="markMaterialDone('${m.id}')">Concluir</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function previewYT(embedUrl) {
+      document.getElementById("wsYoutubePreview").innerHTML = `
+        <iframe width="100%" height="260" style="border-radius:12px; border:1px solid var(--border);" src="${embedUrl}" allowfullscreen></iframe>
+      `;
+    }
+
+    function addWorkspaceMaterial() {
+      const b = findBlockById(activeWorkspaceId);
+      const fileInput = document.getElementById("wsMatFile");
+      const file = fileInput ? fileInput.files[0] : null;
+      const title = document.getElementById("wsMatTitle").value.trim() || (file ? file.name : "");
+      if (!b || !title) return;
+      const id = "m-" + Date.now();
+      if (file) {
+        sessionFileUrls[id] = { url: URL.createObjectURL(file), name: file.name, mime: file.type || "" };
+      }
+      state.materials.unshift({
+        id,
+        subject: b.subject,
+        title,
+        type: document.getElementById("wsMatType").value,
+        source: document.getElementById("wsMatSource").value,
+        level: document.getElementById("wsMatLevel").value,
+        url: document.getElementById("wsMatUrl").value.trim(),
+        localFileName: file ? file.name : "",
+        createdAt: new Date().toLocaleString("pt-BR"),
+        driveAt: "",
+        status: "Só no sistema",
+        updates: file ? [`${new Date().toLocaleDateString("pt-BR")} — Anexado do aparelho (${file.name})`] : []
+      });
+      document.getElementById("wsMatTitle").value = "";
+      document.getElementById("wsMatUrl").value = "";
+      if (fileInput) fileInput.value = "";
+      saveState();
+      renderWorkspaceMaterials();
+      renderMaterials();
+      if (file) previewLocalFile(id);
+    }
+
+    function markMaterialDone(id) {
+      const m = state.materials.find(x => x.id === id);
+      if (m) m.status = "Concluído";
+      saveState();
+      renderWorkspaceMaterials();
+      renderMaterials();
+    }
+
+    function completeAllWorkspace() {
+      const b = findBlockById(activeWorkspaceId);
+      if (!b) return;
+      state.materials.forEach(m => {
+        if (m.subject.toLowerCase() === b.subject.toLowerCase()) m.status = "Concluído";
+      });
+      setBlockStatus(b.id, "Concluído");
+      saveState();
+      renderWorkspaceMaterials();
+      renderMaterials();
+    }
+
+    function addDoubtFromWorkspace() {
+      const b = findBlockById(activeWorkspaceId);
+      const topic = document.getElementById("wsDoubtTopic").value.trim();
+      const question = document.getElementById("wsDoubtText").value.trim();
+      if (!b || !question) return;
+      state.doubts.unshift({
+        id: "d-" + Date.now(),
+        subject: b.subject,
+        topic: topic || b.topic,
+        question,
+        answer: "",
+        status: "Pendente",
+        createdAt: new Date().toLocaleString("pt-BR")
+      });
+      document.getElementById("wsDoubtTopic").value = "";
+      document.getElementById("wsDoubtText").value = "";
+      saveState();
+      renderDoubts();
+      renderHome();
+      alert("Dúvida salva no Caderno de Dúvidas!");
+    }
+
+    // Revisions
+    function addRevision() {
+      const subject = document.getElementById("revSubject").value.trim();
+      const topic = document.getElementById("revTopic").value.trim();
+      const diff = document.getElementById("revDifficulty").value;
+      if (!subject || !topic) return;
+      const days = diff === "Difícil" ? 2 : diff === "Médio" ? 7 : 14;
+      const next = new Date();
+      next.setDate(next.getDate() + days);
+      state.revisions.unshift({
+        id: "r-" + Date.now(),
+        subject,
+        topic,
+        difficulty: diff,
+        nextDate: next.toLocaleDateString("pt-BR"),
+        status: "Agendada"
+      });
+      document.getElementById("revSubject").value = "";
+      document.getElementById("revTopic").value = "";
+      saveState();
+      renderRevisions();
+    }
+
+    function parseBRDate(str) {
+      const [d, m, y] = (str || "").split("/").map(Number);
+      if (!d || !m || !y) return null;
+      return new Date(y, m - 1, d);
+    }
+    function setRevFilter(f) {
+      state.revFilter = f;
+      ["revFilterToday", "revFilter7", "revFilterAll"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("active");
+      });
+      const map = { today: "revFilterToday", week: "revFilter7", all: "revFilterAll" };
+      const act = document.getElementById(map[f]);
+      if (act) act.classList.add("active");
+      saveState();
+      renderRevisions();
+    }
+    function renderRevisions() {
+      const body = document.getElementById("revisionTableBody");
+      const now = new Date(); now.setHours(0,0,0,0);
+      const in7 = new Date(now); in7.setDate(in7.getDate() + 7);
+      const filtered = state.revisions.filter(r => {
+        if (state.revFilter === "all" || !state.revFilter) return true;
+        const dt = parseBRDate(r.nextDate);
+        if (!dt) return true;
+        if (state.revFilter === "today") return dt <= now && r.status !== "Concluída";
+        if (state.revFilter === "week") return dt <= in7 && r.status !== "Concluída";
+        return true;
+      });
+      if (!filtered.length) {
+        body.innerHTML = `<tr><td colspan="5" class="muted">Nenhuma revisão para este filtro.</td></tr>`;
+        return;
+      }
+      body.innerHTML = filtered.map(r => `
+        <tr>
+          <td>
+            <strong>${r.subject}</strong><div class="muted">${r.topic}</div>
+            <div class="notebook-tip">Dia ${r.nextDate}: revise no seu Notebook em <strong>Revisões / ${r.subject}</strong> para seguir o passo a passo.</div>
+          </td>
+          <td><span class="pill ${r.difficulty && r.difficulty.includes('Difícil') ? 'danger' : r.difficulty && r.difficulty.includes('Médio') ? 'warn' : ''}">${r.difficulty}</span></td>
+          <td>${r.nextDate}</td>
+          <td>${r.status}</td>
+          <td><button onclick="completeRevision('${r.id}')">Feita</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function completeRevision(id) {
+      const r = state.revisions.find(x => x.id === id);
+      if (r) r.status = "Concluída";
+      saveState();
+      renderRevisions();
+    }
+
+    // Materials
+    function addMaterial() {
+      const subject = document.getElementById("matSubject").value.trim() || "Geral";
+      const fileInput = document.getElementById("matFile");
+      const file = fileInput ? fileInput.files[0] : null;
+      const title = document.getElementById("matTitle").value.trim() || (file ? file.name : "");
+      if (!title) {
+        alert("Digite o nome do material ou selecione um arquivo do computador/celular.");
+        return;
+      }
+      const note = document.getElementById("matNote").value.trim();
+      const id = "m-" + Date.now();
+      if (file) {
+        sessionFileUrls[id] = { url: URL.createObjectURL(file), name: file.name, mime: file.type || "" };
+      }
+      const updates = [];
+      if (file) updates.push(`${new Date().toLocaleDateString("pt-BR")} — Anexado do aparelho (${file.name})`);
+      if (note) updates.push(`${new Date().toLocaleDateString("pt-BR")} — ${note}`);
+      state.materials.unshift({
+        id,
+        subject,
+        title,
+        type: document.getElementById("matType").value,
+        source: document.getElementById("matSource").value,
+        level: document.getElementById("matLevel").value,
+        url: document.getElementById("matUrl").value.trim(),
+        localFileName: file ? file.name : "",
+        createdAt: new Date().toLocaleString("pt-BR"),
+        driveAt: "",
+        status: "Só no sistema",
+        updates
+      });
+      document.getElementById("matSubject").value = "";
+      document.getElementById("matTitle").value = "";
+      document.getElementById("matUrl").value = "";
+      document.getElementById("matNote").value = "";
+      if (fileInput) fileInput.value = "";
+      saveState();
+      renderMaterials();
+    }
+
+    function renderMaterials() {
+      const body = document.getElementById("materialsTableBody");
+      if (!state.materials.length) {
+        body.innerHTML = `<tr><td colspan="6" class="muted">Nenhum material registrado ainda.</td></tr>`;
+        return;
+      }
+      body.innerHTML = state.materials.map(m => `
+        <tr>
+          <td><strong>${m.title}</strong><div class="muted">${m.subject} • ${m.type}${m.source ? ` • ${m.source}` : ""}${m.level ? ` • ${m.level}` : ""}</div></td>
+          <td>${m.createdAt}</td>
+          <td>${m.driveAt || "Pendente"}</td>
+          <td><span class="pill ${m.status === 'Só no sistema' ? 'warn' : ''}">${m.status}</span></td>
+          <td>${(m.updates || []).map(u => `<div class="muted">• ${u}</div>`).join("") || "<span class='muted'>—</span>"}</td>
+          <td>
+            <div class="inline-actions">
+              ${sessionFileUrls[m.id] ? `<button class="soft-accent" onclick="previewLocalFileInMaterials('${m.id}')">Ler aqui</button>` : ""}
+              <button onclick="markDriveSent('${m.id}')">Enviado ao Drive</button>
+              <button onclick="addMaterialUpdate('${m.id}')">+ Atualização</button>
+              <button onclick="markMaterialDone('${m.id}')">Concluir</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function markDriveSent(id) {
+      const m = state.materials.find(x => x.id === id);
+      if (!m) return;
+      m.driveAt = new Date().toLocaleString("pt-BR");
+      m.status = "Enviado ao Drive";
+      saveState();
+      renderMaterials();
+    }
+
+    function addMaterialUpdate(id) {
+      const m = state.materials.find(x => x.id === id);
+      if (!m) return;
+      const text = prompt("Registrar atualização / versão deste material:");
+      if (!text) return;
+      if (!m.updates) m.updates = [];
+      m.updates.unshift(`${new Date().toLocaleDateString("pt-BR")} — ${text}`);
+      saveState();
+      renderMaterials();
+    }
+
+    // Doubts
+    function addDoubt() {
+      const subject = document.getElementById("doubtSubject").value.trim();
+      const question = document.getElementById("doubtQuestion").value.trim();
+      if (!subject || !question) return;
+      state.doubts.unshift({
+        id: "d-" + Date.now(),
+        subject,
+        topic: document.getElementById("doubtTopic").value.trim() || "Geral",
+        question,
+        answer: document.getElementById("doubtAnswer").value.trim(),
+        status: document.getElementById("doubtStatus").value,
+        createdAt: new Date().toLocaleString("pt-BR")
+      });
+      document.getElementById("doubtSubject").value = "";
+      document.getElementById("doubtTopic").value = "";
+      document.getElementById("doubtQuestion").value = "";
+      document.getElementById("doubtAnswer").value = "";
+      saveState();
+      renderDoubts();
+      renderHome();
+    }
+
+    function renderDoubts() {
+      const box = document.getElementById("doubtsList");
+      if (!state.doubts.length) {
+        box.innerHTML = `<p class="muted">Nenhuma dúvida registrada ainda.</p>`;
+        return;
+      }
+      box.innerHTML = state.doubts.map(d => `
+        <div class="stat-box" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <strong>${d.subject} — ${d.topic}</strong>
+            <span class="pill ${d.status === 'Pendente' ? 'danger' : d.status === 'Em análise' ? 'warn' : ''}">${d.status}</span>
+          </div>
+          <p style="margin:6px 0;"><strong>Dúvida:</strong> ${d.question}</p>
+          ${d.answer ? `<p style="margin:6px 0;"><strong>Resposta:</strong> ${d.answer}</p>` : ""}
+          <div class="inline-actions">
+            <span class="muted">${d.createdAt}</span>
+            <button onclick="answerDoubt('${d.id}')">Editar / Responder</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function answerDoubt(id) {
+      const d = state.doubts.find(x => x.id === id);
+      if (!d) return;
+      const ans = prompt("Escreva ou cole a resposta da dúvida:", d.answer || "");
+      if (ans === null) return;
+      d.answer = ans.trim();
+      d.status = d.answer ? "Respondida" : d.status;
+      saveState();
+      renderDoubts();
+      renderHome();
+    }
+
+    // Vade Mecum
+    function populateLawSelect() {
+      const sel = document.getElementById("vmLawSelect");
+      const current = sel.value || state.laws[0]?.id;
+      sel.innerHTML = state.laws.map(l => `<option value="${l.id}">${l.name} (${l.read.length}/${l.total})</option>`).join("");
+      if (current) sel.value = current;
+    }
+
+    function renderVadeMecum() {
+      populateLawSelect();
+      const totalRead = state.laws.reduce((a, l) => a + l.read.length, 0);
+      const totalAll = state.laws.reduce((a, l) => a + l.total, 0);
+      const globalPct = totalAll ? ((totalRead / totalAll) * 100).toFixed(1) : "0.0";
+      document.getElementById("vmGlobalText").textContent = `${totalRead} / ${totalAll} (${globalPct}%)`;
+      document.getElementById("vmGlobalBar").style.width = `${globalPct}%`;
+
+      const lawId = document.getElementById("vmLawSelect").value;
+      const law = state.laws.find(l => l.id === lawId) || state.laws[0];
+      if (!law) return;
+      const pct = law.total ? ((law.read.length / law.total) * 100).toFixed(1) : "0.0";
+      document.getElementById("vmLawHeader").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div><strong>${law.name}</strong> <span class="pill">${law.axis}</span></div>
+          <strong>${law.read.length} / ${law.total} (${pct}%)</strong>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      `;
+
+      const searchVal = Number(document.getElementById("vmSearchArt").value);
+      const grid = document.getElementById("vmArticlesGrid");
+      const pag = document.getElementById("vmPagination");
+
+      if (searchVal >= 1 && searchVal <= law.total) {
+        const isRead = law.read.includes(searchVal);
+        grid.innerHTML = `<button class="art-btn ${isRead ? 'read' : ''}" onclick="toggleArticle('${law.id}', ${searchVal})">Art. ${searchVal}</button>`;
+        pag.innerHTML = "";
+        return;
+      }
+
+      const perPage = 120;
+      const totalPages = Math.ceil(law.total / perPage);
+      if (state.vmPage > totalPages) state.vmPage = 1;
+      const start = (state.vmPage - 1) * perPage + 1;
+      const end = Math.min(law.total, start + perPage - 1);
+
+      let html = "";
+      for (let i = start; i <= end; i++) {
+        const isRead = law.read.includes(i);
+        html += `<button class="art-btn ${isRead ? 'read' : ''}" onclick="toggleArticle('${law.id}', ${i})">Art. ${i}</button>`;
+      }
+      grid.innerHTML = html;
+
+      let pagHtml = "";
+      for (let p = 1; p <= totalPages; p++) {
+        pagHtml += `<button class="${p === state.vmPage ? 'primary' : ''}" onclick="state.vmPage=${p}; renderVadeMecum()">Bloco ${p}</button>`;
+      }
+      pag.innerHTML = totalPages > 1 ? pagHtml : "";
+    }
+
+    function toggleArticle(lawId, num) {
+      const law = state.laws.find(l => l.id === lawId);
+      if (!law) return;
+      const idx = law.read.indexOf(num);
+      if (idx >= 0) law.read.splice(idx, 1);
+      else law.read.push(num);
+      saveState();
+      renderVadeMecum();
+    }
+
+    function openAddLawModal() {
+      document.getElementById("addLawModal").classList.add("open");
+    }
+
+    function closeAddLawModal() {
+      document.getElementById("addLawModal").classList.remove("open");
+    }
+
+    function saveNewLaw() {
+      const name = document.getElementById("newLawName").value.trim();
+      const axis = document.getElementById("newLawAxis").value.trim() || "Geral";
+      const total = Math.max(1, Number(document.getElementById("newLawTotal").value) || 1);
+      if (!name) return;
+      const id = "law-" + Date.now();
+      state.laws.push({ id, name, axis, total, read: [] });
+      document.getElementById("newLawName").value = "";
+      document.getElementById("newLawAxis").value = "";
+      closeAddLawModal();
+      saveState();
+      populateLawSelect();
+      document.getElementById("vmLawSelect").value = id;
+      renderVadeMecum();
+    }
+
+    // Metrics
+    function addManualMetric() {
+      const subject = document.getElementById("logSubject").value.trim();
+      const topic = document.getElementById("logTopic") ? document.getElementById("logTopic").value.trim() : "";
+      const minutes = Number(document.getElementById("logMinutes").value) || 0;
+      const pages = Number(document.getElementById("logPages").value) || 0;
+      if (!subject || (minutes <= 0 && pages <= 0)) return;
+      state.metrics.unshift({
+        date: new Date().toLocaleDateString("pt-BR"),
+        subject,
+        topic: topic || "—",
+        category: document.getElementById("logCategory").value,
+        minutes,
+        pages
+      });
+      document.getElementById("logSubject").value = "";
+      if (document.getElementById("logTopic")) document.getElementById("logTopic").value = "";
+      saveState();
+      renderMetrics();
+      renderSubjectStats();
+      renderHome();
+    }
+
+    function editSubjectData(subject) {
+      const target = (subject || "").trim();
+      if (!target) return;
+      const lower = target.toLowerCase();
+
+      const matchingMetrics = (state.metrics || []).filter(m => (m.subject || "").toLowerCase() === lower);
+      const matchingExercises = (state.exercises || []).filter(e => (e.subject || "").toLowerCase() === lower);
+
+      const curMinutes = matchingMetrics.reduce((a, m) => a + (Number(m.minutes) || 0), 0);
+      const curTotalQ = matchingExercises.length
+        ? matchingExercises.reduce((a, e) => a + (Number(e.total) || 0), 0)
+        : matchingMetrics.reduce((a, m) => a + (Number(m.qTotal) || 0), 0);
+      const curCorrectQ = matchingExercises.length
+        ? matchingExercises.reduce((a, e) => a + (Number(e.correct) || 0), 0)
+        : matchingMetrics.reduce((a, m) => a + (Number(m.qCorrect) || 0), 0);
+
+      const newName = prompt("Nome da disciplina:", target);
+      if (newName === null) return;
+      const finalName = newName.trim() || target;
+
+      const minStr = prompt("Horas/minutos líquidos totais da disciplina (em minutos):", curMinutes);
+      if (minStr === null) return;
+      const qTotStr = prompt("Total de questões feitas na disciplina:", curTotalQ);
+      if (qTotStr === null) return;
+      const qCorStr = prompt("Total de acertos na disciplina:", curCorrectQ);
+      if (qCorStr === null) return;
+
+      const newMinutes = Math.max(0, Number(minStr) || 0);
+      const newTotalQ = Math.max(0, Number(qTotStr) || 0);
+      const newCorrectQ = Math.min(newTotalQ, Math.max(0, Number(qCorStr) || 0));
+      const newWrongQ = Math.max(0, newTotalQ - newCorrectQ);
+
+      // Update subject name in metrics & exercises
+      (state.metrics || []).forEach(m => {
+        if ((m.subject || "").toLowerCase() === lower) m.subject = finalName;
+      });
+      (state.exercises || []).forEach(e => {
+        if ((e.subject || "").toLowerCase() === lower) e.subject = finalName;
+      });
+
+      // Adjust minutes if changed
+      if (newMinutes !== curMinutes) {
+        const diffMin = newMinutes - curMinutes;
+        const firstTimeMetric = (state.metrics || []).find(m => (m.subject || "").toLowerCase() === finalName.toLowerCase() && (Number(m.minutes) || 0) > 0);
+        if (firstTimeMetric) {
+          firstTimeMetric.minutes = Math.max(0, (Number(firstTimeMetric.minutes) || 0) + diffMin);
+        } else if (newMinutes > 0) {
+          state.metrics.unshift({
+            date: new Date().toLocaleDateString("pt-BR"),
+            subject: finalName,
+            topic: "Ajuste manual de horas",
+            category: "Concurso",
+            minutes: newMinutes,
+            pauseMinutes: 0,
+            pages: 0,
+            qTotal: 0,
+            qCorrect: 0
+          });
+        }
+      }
+
+      // Adjust questions if changed
+      if (newTotalQ !== curTotalQ || newCorrectQ !== curCorrectQ) {
+        state.metrics = (state.metrics || []).filter(m => !((m.subject || "").toLowerCase() === finalName.toLowerCase() && ((Number(m.qTotal) || 0) > 0 || (Number(m.qCorrect) || 0) > 0)));
+        state.exercises = (state.exercises || []).filter(e => (e.subject || "").toLowerCase() !== finalName.toLowerCase());
+        if (newTotalQ > 0) {
+          const pct = Math.round((newCorrectQ / newTotalQ) * 100);
+          state.exercises.unshift({
+            id: "ex-edit-" + Date.now(),
+            date: new Date().toLocaleDateString("pt-BR"),
+            subject: finalName,
+            topic: "Ajuste manual",
+            difficulty: "Médio",
+            total: newTotalQ,
+            correct: newCorrectQ,
+            wrong: newWrongQ
+          });
+          state.metrics.unshift({
+            date: new Date().toLocaleDateString("pt-BR"),
+            subject: finalName,
+            topic: `Ajuste manual (${newCorrectQ}/${newTotalQ} • ${pct}%)`,
+            category: "Exercícios",
+            minutes: 0,
+            pauseMinutes: 0,
+            pages: 0,
+            qTotal: newTotalQ,
+            qCorrect: newCorrectQ
+          });
+        }
+      }
+
+      if (selectedAttentionSubject && selectedAttentionSubject.toLowerCase() === lower) {
+        selectedAttentionSubject = finalName;
+      }
+
+      saveState();
+      renderSubjectStats();
+      renderMetrics();
+      renderHome();
+    }
+
+    function deleteSubjectData(subject) {
+      const target = (subject || "").trim();
+      if (!target) return;
+      if (!confirm(`Deseja realmente apagar todos os registros de exercícios e horas de "${target}"?`)) return;
+      const lower = target.toLowerCase();
+      state.metrics = (state.metrics || []).filter(m => (m.subject || "").toLowerCase() !== lower);
+      state.exercises = (state.exercises || []).filter(e => (e.subject || "").toLowerCase() !== lower);
+      if (selectedAttentionSubject && selectedAttentionSubject.toLowerCase() === lower) {
+        selectedAttentionSubject = null;
+      }
+      saveState();
+      renderSubjectStats();
+      renderMetrics();
+      renderHome();
+    }
+
+    function editMetric(idx) {
+      const m = state.metrics[idx];
+      if (!m) return;
+      const subject = prompt("Disciplina:", m.subject || "");
+      if (subject === null) return;
+      const topic = prompt("Assunto:", m.topic || "");
+      if (topic === null) return;
+      const minutesStr = prompt("Tempo líquido (minutos):", m.minutes ?? 0);
+      if (minutesStr === null) return;
+      const pauseStr = prompt("Pausas (minutos):", m.pauseMinutes ?? 0);
+      if (pauseStr === null) return;
+      const pagesStr = prompt("Páginas lidas:", m.pages ?? 0);
+      if (pagesStr === null) return;
+      m.subject = subject.trim() || m.subject;
+      m.topic = topic.trim() || "—";
+      m.minutes = Math.max(0, Number(minutesStr) || 0);
+      m.pauseMinutes = Math.max(0, Number(pauseStr) || 0);
+      m.pages = Math.max(0, Number(pagesStr) || 0);
+      saveState();
+      renderMetrics();
+      renderSubjectStats();
+      renderHome();
+    }
+
+    function deleteMetric(idx) {
+      if (!confirm("Deseja realmente apagar este registro de Métricas?")) return;
+      state.metrics.splice(idx, 1);
+      saveState();
+      renderMetrics();
+      renderSubjectStats();
+      renderHome();
+    }
+
+    function editSimulado(id) {
+      const s = state.simulados.find(x => x.id === id);
+      if (!s) return;
+      const name = prompt("Concurso / Simulado:", s.name || "");
+      if (name === null) return;
+      const scoreStr = prompt("Nota líquida:", s.score ?? 0);
+      if (scoreStr === null) return;
+      const minStr = prompt("Tempo total (minutos):", s.minutes ?? 0);
+      if (minStr === null) return;
+      const dateStr = prompt("Data (AAAA-MM-DD):", s.date || "");
+      if (dateStr === null) return;
+      s.name = name.trim() || s.name;
+      s.score = Number(scoreStr) || 0;
+      s.minutes = Math.max(0, Number(minStr) || 0);
+      s.date = dateStr.trim() || s.date;
+      saveState();
+      renderSimulados();
+    }
+
+    function deleteSimulado(id) {
+      if (!confirm("Deseja realmente apagar este simulado?")) return;
+      state.simulados = state.simulados.filter(x => x.id !== id);
+      saveState();
+      renderSimulados();
+    }
+
+    function renderMetrics() {
+      const totalMin = state.metrics.reduce((a, m) => a + (Number(m.minutes) || 0), 0);
+      const totalPauseMin = state.metrics.reduce((a, m) => a + (Number(m.pauseMinutes) || 0), 0);
+      const totalPages = state.metrics.reduce((a, m) => a + (Number(m.pages) || 0), 0);
+      document.getElementById("metTotalTime").textContent = formatHM(totalMin);
+      const pauseEl = document.getElementById("metTotalPauses");
+      if (pauseEl) pauseEl.textContent = `Pausas acumuladas: ${formatHM(totalPauseMin)}`;
+      document.getElementById("metTotalPages").textContent = totalPages;
+      document.getElementById("metSessions").textContent = state.metrics.length;
+
+      const box = document.getElementById("metricsBreakdown");
+      if (!state.metrics.length) {
+        box.innerHTML = `<p class="muted">Nenhum registro de estudo ainda. Use "Salvar sessão" no topo ou o formulário acima.</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Disciplina</th>
+              <th>Assunto</th>
+              <th>Categoria</th>
+              <th>Tempo Líquido</th>
+              <th>Pausas</th>
+              <th>Páginas</th>
+              <th>Dialoga com o Edital</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.metrics.map((m, idx) => `
+              <tr>
+                <td>${m.date}</td>
+                <td><strong>${m.subject}</strong></td>
+                <td>${m.topic || "—"}</td>
+                <td>${m.category}</td>
+                <td>${formatHM(m.minutes)}</td>
+                <td>${m.pauseMinutes ? formatHM(m.pauseMinutes) : "—"}</td>
+                <td>${m.pages}</td>
+                <td>${getOverlapBadges(m.subject).map(b => `<span class="pill">${b}</span>`).join(" ")}</td>
+                <td>
+                  <div class="inline-actions">
+                    <button onclick="editMetric(${idx})" title="Editar registro">Editar</button>
+                    <button class="danger" onclick="deleteMetric(${idx})" title="Apagar registro">Apagar</button>
+                  </div>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderCalendar() {
+      if (typeof renderMonthlyCalendar === 'function') renderMonthlyCalendar();
+      const all = [...CALENDAR_EVENTS, ...(state.customEvents || [])];
+      document.getElementById("calendarBody").innerHTML = all.map(e => `
+        <tr>
+          <td><strong>${e.date}</strong></td>
+          <td>${e.event}</td>
+          <td><span class="pill">${e.exam}</span></td>
+          <td class="muted">${e.note || "—"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function isoToBR(iso) {
+      if (!iso) return "";
+      if (iso.includes("/")) return iso;
+      const [y, m, d] = iso.split("-");
+      return y && m && d ? `${d}/${m}/${y}` : iso;
+    }
+    function addCalendarEvent() {
+      const date = isoToBR(document.getElementById("calDate").value.trim());
+      const event = document.getElementById("calEvent").value.trim();
+      if (!date || !event) return;
+      if (!state.customEvents) state.customEvents = [];
+      state.customEvents.push({
+        date,
+        event,
+        exam: document.getElementById("calExam").value.trim() || "Pessoal",
+        note: document.getElementById("calNote").value.trim()
+      });
+      document.getElementById("calDate").value = "";
+      document.getElementById("calEvent").value = "";
+      document.getElementById("calExam").value = "";
+      document.getElementById("calNote").value = "";
+      saveState();
+      renderCalendar();
+    }
+
+    function openAddExamModal() {
+      document.getElementById("addExamModal").classList.add("open");
+    }
+
+    function closeAddExamModal() {
+      document.getElementById("addExamModal").classList.remove("open");
+    }
+
+    function saveNewExam() {
+      const name = document.getElementById("examName").value.trim();
+      const date = isoToBR(document.getElementById("examDate").value.trim());
+      if (!name || !date) return;
+      const board = document.getElementById("examBoard").value.trim();
+      const keywords = document.getElementById("examSubjects").value.split(",").map(s => s.trim()).filter(Boolean);
+      if (!state.customExams) state.customExams = [];
+      state.customExams.push({ id: "ex-" + Date.now(), name, board, date, keywords });
+      if (!state.customEvents) state.customEvents = [];
+      state.customEvents.push({
+        date,
+        event: `Prova: ${name}`,
+        exam: name,
+        note: board ? `Banca: ${board}` : "Edital cadastrado manualmente"
+      });
+      document.getElementById("examName").value = "";
+      document.getElementById("examBoard").value = "";
+      document.getElementById("examDate").value = "";
+      document.getElementById("examSubjects").value = "";
+      closeAddExamModal();
+      saveState();
+      renderHome();
+      renderCalendar();
+      renderMetrics();
+    }
+
+    // Backup JSON
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `central-de-estudos-bia-backup-${today}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("backupStatus").textContent = `Backup exportado (${today}).`;
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          state = { ...defaultState(), ...imported };
+          saveState();
+          init();
+          document.getElementById("backupStatus").textContent = "Backup importado com sucesso!";
+        } catch {
+          alert("Arquivo .json inválido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+
+    // === v5 Helpers: Undo, Week Shift, Checklist, Questions in Workspace, Materials Preview, VM Alerts, Simulados ===
+    let undoTimer = null;
+    function showUndo(msg, snapshot) {
+      state.lastUndo = snapshot;
+      const bar = document.getElementById("undoBar");
+      document.getElementById("undoMsg").textContent = msg;
+      bar.classList.add("show");
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(hideUndo, 8000);
+    }
+    function hideUndo() {
+      document.getElementById("undoBar").classList.remove("show");
+    }
+    function performUndo() {
+      if (!state.lastUndo) return;
+      state.revisions = state.lastUndo.revisions;
+      state.blockStatus = state.lastUndo.blockStatus;
+      state.lastUndo = null;
+      hideUndo();
+      saveState();
+      renderSchedule();
+      renderRevisions();
+      renderHome();
+    }
+
+    function shiftWeek(delta) {
+      state.weekNumber = Math.max(1, (state.weekNumber || 1) + delta);
+      const lbl = document.getElementById("activeWeekLabel");
+      if (lbl) lbl.textContent = `Semana ${state.weekNumber}`;
+      const wb = document.getElementById("homeWeekBadge");
+      if (wb) wb.textContent = `Semana ${state.weekNumber}`;
+      saveState();
+      renderSchedule();
+    }
+
+    function recalculateDelayedBlocks() {
+      const snap = {
+        revisions: JSON.parse(JSON.stringify(state.revisions)),
+        blockStatus: JSON.parse(JSON.stringify(state.blockStatus))
+      };
+      const phaseObj = PHASES[state.phase];
+      const pending = getActiveWeekBlocks().filter(b => (state.blockStatus[blockKey(b.id)]?.status || "Pendente") !== "Concluído");
+      const today = new Date().toLocaleDateString("pt-BR");
+      pending.forEach(b => {
+        state.revisions.unshift({
+          id: "delay-" + Date.now() + "-" + b.id,
+          subject: b.subject,
+          topic: b.topic + " (Atraso reagendado)",
+          difficulty: "Difícil",
+          cycle: "Atraso",
+          nextDate: today,
+          status: "Agendada"
+        });
+      });
+      saveState();
+      renderRevisions();
+      showUndo(`${pending.length} meta(s) pendente(s) movidas para Revisões de Hoje.`, snap);
+    }
+
+    function toggleChecklistDrawer() {
+      const body = document.getElementById("checklistDrawerBody");
+      const btn = document.getElementById("toggleChecklistBtn");
+      const open = body.style.display === "none";
+      body.style.display = open ? "block" : "none";
+      btn.textContent = open ? "Recolher checklist" : "Mostrar checklist opcional";
+    }
+    function addEditalTopic() {
+      const subject = document.getElementById("topicSubject").value.trim() || "Geral";
+      const title = document.getElementById("topicTitle").value.trim();
+      if (!title) return;
+      state.editalTopics.unshift({ id: "t-" + Date.now(), subject, title, done: false });
+      document.getElementById("topicTitle").value = "";
+      saveState();
+      renderEditalTopics();
+    }
+    function toggleEditalTopic(id) {
+      const t = state.editalTopics.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      if (t.done) scheduleAutoRevisions({ subject: t.subject, topic: t.title });
+      saveState();
+      renderEditalTopics();
+      renderRevisions();
+    }
+    function openTopicPrompt(kind, id) {
+      const t = state.editalTopics.find(x => x.id === id);
+      if (!t) return;
+      const text = kind === "resumo"
+        ? `Faça um resumo rápido e direto de ${t.subject} — ${t.title} focado em concursos (lei seca, exceções e pegadinhas).`
+        : `Crie 5 questões de múltipla escolha (com gabarito comentado) sobre ${t.subject} — ${t.title}.`;
+      document.getElementById("topicPromptTitle").textContent = (kind === "resumo" ? "Resumo Rápido: " : "Mini-Simulado: ") + t.title;
+      document.getElementById("topicPromptText").value = text;
+      document.getElementById("topicPromptDrawer").style.display = "block";
+    }
+    function copyTopicPrompt() {
+      navigator.clipboard?.writeText(document.getElementById("topicPromptText").value);
+      alert("Prompt copiado!");
+    }
+    function renderEditalTopics() {
+      const box = document.getElementById("editalTopicsList");
+      if (!box) return;
+      if (!state.editalTopics.length) {
+        box.innerHTML = `<p class="muted">Nenhum tópico cadastrado ainda.</p>`;
+        return;
+      }
+      box.innerHTML = state.editalTopics.map(t => `
+        <div class="day-row">
+          <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+            <input type="checkbox" style="width:auto;" ${t.done ? "checked" : ""} onchange="toggleEditalTopic('${t.id}')" />
+            <strong>${t.subject}</strong> — ${t.title}
+          </label>
+          <div class="inline-actions">
+            <button onclick="openTopicPrompt('resumo', '${t.id}')">Resumo Rápido</button>
+            <button onclick="openTopicPrompt('simulado', '${t.id}')">Mini-Simulado</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function previewLocalFileInMaterials(id) {
+      const fileData = sessionFileUrls[id];
+      const box = document.getElementById("matFilePreview");
+      if (!fileData || !box) return;
+      if (fileData.mime.includes("pdf")) {
+        box.innerHTML = `<div class="stat-box"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong>Lendo: ${fileData.name}</strong><button onclick="document.getElementById('matFilePreview').innerHTML=''">Fechar leitura</button></div><iframe src="${fileData.url}" width="100%" height="460" style="border:1px solid var(--border); border-radius:10px; background:#fff;"></iframe></div>`;
+      } else if (fileData.mime.startsWith("image/")) {
+        box.innerHTML = `<div class="stat-box"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong>Visualizando: ${fileData.name}</strong><button onclick="document.getElementById('matFilePreview').innerHTML=''">Fechar</button></div><img src="${fileData.url}" style="max-width:100%; border-radius:10px;" /></div>`;
+      } else {
+        box.innerHTML = `<div class="stat-box"><strong>${fileData.name}</strong> — <a href="${fileData.url}" target="_blank" style="color:var(--accent-strong); font-weight:700;">Abrir arquivo</a></div>`;
+      }
+    }
+
+    function saveWorkspaceQuestions() {
+      const b = findBlockById(activeWorkspaceId);
+      if (!b) return;
+      const total = Number(document.getElementById("wsQTotal").value) || 0;
+      const correct = Number(document.getElementById("wsQCorrect").value) || 0;
+      if (total <= 0) return alert("Informe quantas questões você fez.");
+      const pct = Math.round((correct / total) * 100);
+      state.metrics.unshift({
+        date: new Date().toLocaleDateString("pt-BR"),
+        subject: b.subject,
+        topic: b.topic + ` (${correct}/${total} • ${pct}%)`,
+        category: "Questões do Bloco",
+        minutes: 0,
+        pages: 0,
+        qTotal: total,
+        qCorrect: correct
+      });
+      document.getElementById("wsQTotal").value = "0";
+      document.getElementById("wsQCorrect").value = "0";
+      document.getElementById("wsQWrong").value = "";
+      saveState();
+      renderMetrics();
+      alert(`Registrado: ${correct} acertos de ${total} (${pct}%) em ${b.subject}.`);
+    }
+
+    function addVmAlert() {
+      const text = document.getElementById("vmAlertText").value.trim();
+      if (!text) return;
+      state.vmAlerts.unshift({ id: "vma-" + Date.now(), text, done: false, date: new Date().toLocaleDateString("pt-BR") });
+      document.getElementById("vmAlertText").value = "";
+      saveState();
+      renderVmAlerts();
+    }
+    function toggleVmAlert(id) {
+      const a = state.vmAlerts.find(x => x.id === id);
+      if (a) a.done = !a.done;
+      saveState();
+      renderVmAlerts();
+    }
+    function renderVmAlerts() {
+      const box = document.getElementById("vmAlertsList");
+      if (!box) return;
+      if (!state.vmAlerts.length) {
+        box.innerHTML = `<span class="muted">Nenhum lembrete de atualização anotado.</span>`;
+        return;
+      }
+      box.innerHTML = state.vmAlerts.map(a => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+          <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; text-decoration:${a.done ? 'line-through' : 'none'};">
+            <input type="checkbox" style="width:auto;" ${a.done ? "checked" : ""} onchange="toggleVmAlert('${a.id}')" />
+            ${a.text} <span class="muted">(${a.date})</span>
+          </label>
+        </div>
+      `).join("");
+    }
+
+    function addSimulado() {
+      const date = document.getElementById("simDate").value || new Date().toISOString().slice(0, 10);
+      const name = document.getElementById("simName").value.trim();
+      const score = Number(document.getElementById("simScore").value);
+      const minutes = Number(document.getElementById("simMinutes").value) || 0;
+      if (!name || isNaN(score)) return;
+      state.simulados.push({ id: "s-" + Date.now(), date, name, score, minutes });
+      document.getElementById("simName").value = "";
+      document.getElementById("simScore").value = "";
+      document.getElementById("simMinutes").value = "";
+      saveState();
+      renderSimulados();
+    }
+    function renderSimulados() {
+      const box = document.getElementById("simuladosEvolution");
+      if (!box) return;
+      if (!state.simulados.length) {
+        box.innerHTML = `<p class="muted">Nenhum simulado registrado ainda.</p>`;
+        return;
+      }
+      const maxS = Math.max(100, ...state.simulados.map(s => s.score));
+      box.innerHTML = state.simulados.map(s => `
+        <div class="mini-bar-row" style="flex-wrap:wrap;">
+          <div class="mini-bar-label">${s.date} • ${s.name}</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.min(100, (s.score / maxS) * 100)}%"></div></div>
+          <strong>${s.score}</strong> <span class="muted">(${s.minutes}m)</span>
+          <div class="inline-actions">
+            <button onclick="editSimulado('${s.id}')" title="Editar simulado">Editar</button>
+            <button class="danger" onclick="deleteSimulado('${s.id}')" title="Apagar simulado">Apagar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+
+    // === v6 Helpers: Monthly Calendar, Quick Exercises, Subject Stats, Error Diagnosis, Law Explainer ===
+    function shiftCalMonth(delta) {
+      let m = (state.calMonth ?? 11) + delta;
+      let y = state.calYear ?? 2026;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      state.calMonth = m;
+      state.calYear = y;
+      saveState();
+      renderMonthlyCalendar();
+    }
+    function renderMonthlyCalendar() {
+      const grid = document.getElementById("calMonthGrid");
+      const titleEl = document.getElementById("calMonthTitle");
+      if (!grid || !titleEl) return;
+      const y = state.calYear ?? 2026;
+      const m = state.calMonth ?? 11;
+      const monthNames = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+      titleEl.textContent = `${monthNames[m]} de ${y}`;
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const allEvents = [...CALENDAR_EVENTS, ...(state.customEvents || [])];
+      const now = new Date();
+      let html = "";
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const brDate = `${String(d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")}/${y}`;
+        const dayEvs = allEvents.filter(e => e.date === brDate);
+        const isToday = now.getFullYear() === y && now.getMonth() === m && now.getDate() === d;
+        const dots = dayEvs.map(ev => `<span class="cal-dot ${/prova/i.test(ev.event) ? 'exam' : ''}" title="${ev.event}"></span>`).join("");
+        html += `
+          <div class="cal-day ${isToday ? 'today' : ''} ${dayEvs.length ? 'has-event' : ''}" onclick="showCalDayDetails('${brDate}')">
+            <span class="cal-day-num">${d}</span>
+            <div class="cal-dots">${dots}</div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+    function showCalDayDetails(brDate) {
+      const box = document.getElementById("calSelectedDayInfo");
+      if (!box) return;
+      const allEvents = [...CALENDAR_EVENTS, ...(state.customEvents || [])];
+      const evs = allEvents.filter(e => e.date === brDate);
+      box.style.display = "block";
+      if (!evs.length) {
+        box.innerHTML = `<strong>${brDate}</strong><div class="muted">Nenhum evento cadastrado neste dia.</div>`;
+        return;
+      }
+      box.innerHTML = `<strong>${brDate}</strong>` + evs.map(e => `
+        <div style="margin-top:6px;">
+          <span class="pill">${e.exam}</span> <strong>${e.event}</strong>
+          ${e.note ? `<div class="muted">${e.note}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function syncExWrong() {
+      const t = Number(document.getElementById("exTotal")?.value) || 0;
+      const c = Number(document.getElementById("exCorrect")?.value) || 0;
+      const wEl = document.getElementById("exWrong");
+      if (wEl) wEl.value = Math.max(0, t - c);
+    }
+    function addQuickExercise() {
+      const date = isoToBR(document.getElementById("exDate").value) || new Date().toLocaleDateString("pt-BR");
+      const subject = document.getElementById("exSubject").value.trim() || "Geral";
+      const topic = document.getElementById("exTopic").value.trim() || "Exercícios";
+      const difficulty = document.getElementById("exDifficulty").value;
+      const total = Number(document.getElementById("exTotal").value) || 0;
+      const correct = Number(document.getElementById("exCorrect").value) || 0;
+      const wrong = Number(document.getElementById("exWrong").value) || Math.max(0, total - correct);
+      if (total <= 0) return alert("Informe quantas questões você fez.");
+      if (!state.exercises) state.exercises = [];
+      state.exercises.unshift({ id: "ex-" + Date.now(), date, subject, topic, difficulty, total, correct, wrong });
+      const pct = Math.round((correct / total) * 100);
+      const isAlert = pct < 60;
+      state.metrics.unshift({
+        date,
+        subject,
+        topic: `${topic} (${correct}/${total} • ${pct}% • ${difficulty})${isAlert ? " [ALERTA]" : ""}`,
+        topicName: topic,
+        category: "Exercícios",
+        minutes: 0,
+        pages: 0,
+        qTotal: total,
+        qCorrect: correct
+      });
+      if (isAlert) {
+        const revLabel = `${topic} (Alerta: ${pct}%)`;
+        const alreadyPending = state.revisions.some(r =>
+          r.subject.toLowerCase() === subject.toLowerCase() &&
+          (r.topic || "").toLowerCase().includes(topic.toLowerCase()) &&
+          r.status !== "Concluída"
+        );
+        if (!alreadyPending) {
+          const dt = new Date();
+          dt.setDate(dt.getDate() + 2);
+          state.revisions.unshift({
+            id: "r-alerta-" + Date.now(),
+            subject,
+            topic: revLabel,
+            difficulty: "Difícil",
+            cycle: "Alerta <60%",
+            nextDate: dt.toLocaleDateString("pt-BR"),
+            status: "Agendada"
+          });
+        }
+      }
+      document.getElementById("exTopic").value = "";
+      saveState();
+      renderSubjectStats();
+      renderMetrics();
+      renderRevisions();
+      if (isAlert) {
+        alert(`⚠️ Alerta (< 60%) em ${subject} — ${topic}: ${correct}/${total} (${pct}%). Enviado automaticamente para Revisões (Difícil).`);
+      } else {
+        alert(`Registrado em ${subject}: ${correct} acertos / ${wrong} erros (${pct}%).`);
+      }
+    }
+    const SUBJECT_COLOR_PALETTE = [
+      "#7c3aed", "#0d9488", "#d97706", "#db2777", "#2563eb",
+      "#059669", "#dc2626", "#9333ea", "#0284c7", "#ca8a04",
+      "#4f46e5", "#be123c"
+    ];
+    let selectedAttentionSubject = null;
+
+    function getSubjectColor(subject) {
+      const s = (subject || "Geral").toLowerCase();
+      let hash = 0;
+      for (let i = 0; i < s.length; i++) {
+        hash = s.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return SUBJECT_COLOR_PALETTE[Math.abs(hash) % SUBJECT_COLOR_PALETTE.length];
+    }
+
+    function selectAttentionSubject(subject) {
+      selectedAttentionSubject = selectedAttentionSubject === subject ? null : subject;
+      renderSubjectStats();
+    }
+
+    function renderSubjectStats() {
+      const grid = document.getElementById("subjectStatsGrid");
+      if (!grid) return;
+      const map = {};
+      (state.metrics || []).forEach(m => {
+        const s = m.subject || "Geral";
+        if (!map[s]) map[s] = { minutes: 0, qTotal: 0, qCorrect: 0, qWrong: 0, alerts: 0 };
+        map[s].minutes += Number(m.minutes) || 0;
+        const qt = Number(m.qTotal) || 0;
+        const qc = Number(m.qCorrect) || 0;
+        map[s].qTotal += qt;
+        map[s].qCorrect += qc;
+        map[s].qWrong += Math.max(0, qt - qc);
+      });
+      (state.exercises || []).forEach(ex => {
+        const s = ex.subject || "Geral";
+        if (!map[s]) map[s] = { minutes: 0, qTotal: 0, qCorrect: 0, qWrong: 0, alerts: 0 };
+        const pct = ex.total ? Math.round((ex.correct / ex.total) * 100) : 100;
+        if (pct < 60) map[s].alerts += 1;
+      });
+
+      const keys = Object.keys(map);
+      if (!keys.length) {
+        grid.innerHTML = `<div class="stat-box"><p class="muted" style="margin:0;">Registre exercícios acima ou salve uma sessão no cronômetro para ver os gráficos por disciplina.</p></div>`;
+        return;
+      }
+
+      const accItems = keys
+        .filter(s => map[s].qTotal > 0)
+        .sort((a, b) => (map[b].qCorrect / map[b].qTotal) - (map[a].qCorrect / map[a].qTotal));
+
+      const timeItems = keys
+        .filter(s => map[s].minutes > 0)
+        .sort((a, b) => map[b].minutes - map[a].minutes);
+
+      const attItems = keys
+        .filter(s => map[s].qTotal > 0)
+        .sort((a, b) => (map[b].qWrong + map[b].alerts * 5) - (map[a].qWrong + map[a].alerts * 5));
+
+      const maxMinutes = Math.max(1, ...timeItems.map(s => map[s].minutes));
+      const maxWrong = Math.max(1, ...attItems.map(s => map[s].qWrong));
+
+      const accHtml = accItems.length
+        ? accItems.map(s => {
+            const st = map[s];
+            const pct = Math.round((st.qCorrect / st.qTotal) * 100);
+            const color = getSubjectColor(s);
+            return `
+              <div class="chart-bar-item" title="${s}: ${st.qCorrect} acertos de ${st.qTotal} questões (${pct}%)">
+                <div class="chart-bar-head">
+                  <span class="chart-bar-name">${s}</span>
+                  <span class="chart-bar-val" style="color:${color};">${pct}% ${pct < 60 ? '<span class="alert-pill">Alerta</span>' : ''}</span>
+                </div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" style="width:${pct}%; background:${color};"></div>
+                </div>
+                <div class="chart-bar-meta">${st.qCorrect}/${st.qTotal} questões acertadas</div>
+                <div class="chart-bar-actions">
+                  <button type="button" onclick="editSubjectData('${s.replace(/'/g, "\'")}')">Editar</button>
+                  <button type="button" class="danger" onclick="deleteSubjectData('${s.replace(/'/g, "\'")}')">Apagar</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p class="muted" style="margin:0;">Nenhuma questão registrada ainda.</p>`;
+
+      const timeHtml = timeItems.length
+        ? timeItems.map(s => {
+            const st = map[s];
+            const widthPct = Math.max(4, Math.round((st.minutes / maxMinutes) * 100));
+            const color = getSubjectColor(s);
+            return `
+              <div class="chart-bar-item" title="${s}: ${formatHM(st.minutes)} líquidas">
+                <div class="chart-bar-head">
+                  <span class="chart-bar-name">${s}</span>
+                  <span class="chart-bar-val" style="color:${color};">${formatHM(st.minutes)}</span>
+                </div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" style="width:${widthPct}%; background:${color};"></div>
+                </div>
+                <div class="chart-bar-meta">Tempo líquido acumulado</div>
+                <div class="chart-bar-actions">
+                  <button type="button" onclick="editSubjectData('${s.replace(/'/g, "\'")}')">Editar</button>
+                  <button type="button" class="danger" onclick="deleteSubjectData('${s.replace(/'/g, "\'")}')">Apagar</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p class="muted" style="margin:0;">Nenhuma hora líquida registrada ainda.</p>`;
+
+      const attHtml = attItems.length
+        ? attItems.map(s => {
+            const st = map[s];
+            const widthPct = st.qWrong ? Math.max(6, Math.round((st.qWrong / maxWrong) * 100)) : 2;
+            const color = getSubjectColor(s);
+            const isSel = selectedAttentionSubject === s;
+            return `
+              <button type="button" class="attention-bar-btn ${isSel ? 'selected' : ''}" onclick="selectAttentionSubject('${s.replace(/'/g, "\'")}')">
+                <div class="chart-bar-head">
+                  <span class="chart-bar-name">${s}</span>
+                  <span class="chart-bar-val" style="color:${color};">${st.qWrong} erro(s) ${st.alerts ? `<span class="alert-pill">${st.alerts} alerta(s)</span>` : ''}</span>
+                </div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" style="width:${widthPct}%; background:${color};"></div>
+                </div>
+                <div class="chart-bar-meta">Clique para destrinchar por assunto</div>
+              </button>
+              <div class="chart-bar-actions">
+                <button type="button" onclick="editSubjectData('${s.replace(/'/g, "\'")}')">Editar</button>
+                <button type="button" class="danger" onclick="deleteSubjectData('${s.replace(/'/g, "\'")}')">Apagar</button>
+              </div>
+            `;
+          }).join("")
+        : `<p class="muted" style="margin:0;">Registre exercícios para visualizar os pontos de atenção.</p>`;
+
+      let drillHtml = "";
+      if (selectedAttentionSubject) {
+        const subEx = (state.exercises || []).filter(e => e.subject === selectedAttentionSubject);
+        const topicMap = {};
+        subEx.forEach(e => {
+          const t = e.topic || "Geral";
+          if (!topicMap[t]) topicMap[t] = { total: 0, correct: 0, wrong: 0, diff: e.difficulty || "Médio" };
+          topicMap[t].total += Number(e.total) || 0;
+          topicMap[t].correct += Number(e.correct) || 0;
+          topicMap[t].wrong += Number(e.wrong) || 0;
+        });
+        const tKeys = Object.keys(topicMap).sort((a, b) => (topicMap[a].correct / Math.max(1, topicMap[a].total)) - (topicMap[b].correct / Math.max(1, topicMap[b].total)));
+        drillHtml = `
+          <div class="drilldown-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong>Detalhamento por assunto — ${selectedAttentionSubject}</strong>
+              <button onclick="selectedAttentionSubject=null; renderSubjectStats();">Fechar detalhamento</button>
+            </div>
+            ${tKeys.length ? tKeys.map(t => {
+              const td = topicMap[t];
+              const pct = td.total ? Math.round((td.correct / td.total) * 100) : 0;
+              const alertBadge = pct < 60 ? `<span class="alert-pill">Revisar (< 60%)</span>` : `<span class="pill">OK</span>`;
+              return `
+                <div class="chart-bar-item">
+                  <div class="chart-bar-head">
+                    <span class="chart-bar-name">${t} <span class="muted">(${td.diff})</span></span>
+                    <span class="chart-bar-val">${pct}% ${alertBadge}</span>
+                  </div>
+                  <div class="chart-bar-track">
+                    <div class="chart-bar-fill" style="width:${pct}%; background:${pct < 60 ? 'var(--danger)' : getSubjectColor(selectedAttentionSubject)};"></div>
+                  </div>
+                  <div class="chart-bar-meta">${td.correct} acertos • ${td.wrong} erros de ${td.total} questões</div>
+                </div>
+              `;
+            }).join("") : `<p class="muted" style="margin:0;">Ainda não há baterias de exercícios detalhadas para ${selectedAttentionSubject}.</p>`}
+          </div>
+        `;
+      }
+
+      grid.innerHTML = `
+        <div class="charts-grid">
+          <div class="chart-panel">
+            <h4><span>% de Acertos por Disciplina</span><span class="pill">0–100%</span></h4>
+            ${accHtml}
+          </div>
+          <div class="chart-panel">
+            <h4><span>Horas Líquidas por Disciplina</span><span class="pill">Proporcional</span></h4>
+            ${timeHtml}
+          </div>
+          <div class="chart-panel">
+            <h4><span>Pontos de Atenção</span><span class="pill">Clique p/ assunto</span></h4>
+            ${attHtml}
+          </div>
+        </div>
+        ${drillHtml}
+      `;
+    }
+
+    function addErrorEntry() {
+      const subject = document.getElementById("errSubject").value.trim() || "Geral";
+      const type = document.getElementById("errType").value;
+      const question = document.getElementById("errQuestion").value.trim();
+      if (!question) return alert("Descreva ou cole a questão que você errou.");
+      if (!state.errorNotebook) state.errorNotebook = [];
+      state.errorNotebook.unshift({ id: "e-" + Date.now(), subject, type, question, date: new Date().toLocaleDateString("pt-BR") });
+      document.getElementById("errQuestion").value = "";
+      saveState();
+      renderErrorNotebook();
+    }
+    function generateErrorPrompt() {
+      const subject = document.getElementById("errSubject").value.trim() || "Geral";
+      const type = document.getElementById("errType").value;
+      const q = document.getElementById("errQuestion").value.trim();
+      if (!q) return alert("Cole a questão errada primeiro.");
+      const p = `Analise meu erro em ${subject} (motivo: ${type}). Explique de forma simples e gere 2 questões parecidas com gabarito comentado:\n\n${q}`;
+      navigator.clipboard?.writeText(p);
+      alert("Prompt de análise copiado! Cole no chat.");
+    }
+    function renderErrorNotebook() {
+      const box = document.getElementById("errorEntriesList");
+      if (!box) return;
+      if (!state.errorNotebook || !state.errorNotebook.length) {
+        box.innerHTML = `<p class="muted">Nenhum erro registrado ainda.</p>`;
+        return;
+      }
+      box.innerHTML = state.errorNotebook.slice(0, 6).map(e => `
+        <div class="stat-box" style="margin-bottom:8px;">
+          <span class="pill danger">${e.type}</span> <strong>${e.subject}</strong> <span class="muted">• ${e.date}</span>
+          <div style="margin-top:4px; font-size:0.86rem;">${e.question}</div>
+        </div>
+      `).join("");
+    }
+    function generateLawExplanationPrompt() {
+      const ref = document.getElementById("lawExplainRef").value.trim();
+      const txt = document.getElementById("lawExplainText").value.trim();
+      if (!txt) return alert("Cole o artigo ou trecho primeiro.");
+      const p = `Explique de forma simples e direta para concursos (${ref || "Lei Seca"}), com exemplo prático e atenção às exceções:\n\n${txt}`;
+      navigator.clipboard?.writeText(p);
+      document.getElementById("lawExplainPreview").innerHTML = `<textarea readonly>${p}</textarea>`;
+      alert("Prompt de explicação copiado!");
+    }
+    function generateAllSourcesSummaryPrompt() {
+      const mats = (state.materials || []).slice(0, 12).map(m => `- ${m.subject}: ${m.title}${m.source ? ' (' + m.source + ')' : ''}`).join("\n");
+      const p = `Faça um resumo rápido, organizado e direto para revisão consolidando todas as fontes abaixo que estou estudando:\n\n${mats || "(Adicione materiais na aba Materiais ou cole suas fontes aqui)"}`;
+      navigator.clipboard?.writeText(p);
+      document.getElementById("lawExplainPreview").innerHTML = `<textarea readonly>${p}</textarea>`;
+      alert("Prompt de resumo consolidado copiado!");
+    }
+
+
+    // === v10 Pós-Graduação Helpers ===
+    function handlePosFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const urlInput = document.getElementById("posPdfUrl");
+      if (urlInput && !urlInput.value.trim()) urlInput.value = file.name;
+    }
+
+    function addPosEntry() {
+      const course = document.getElementById("posCourse").value.trim() || "Pós-Graduação";
+      const subject = document.getElementById("posSubject").value.trim() || "Geral";
+      const lesson = document.getElementById("posLesson").value.trim() || "Aula";
+      const topic = document.getElementById("posTopic").value.trim() || "—";
+      const date = isoToBR(document.getElementById("posDate").value) || new Date().toLocaleDateString("pt-BR");
+      const minutes = Number(document.getElementById("posMinutes").value) || 0;
+      const status = document.getElementById("posStatus").value;
+      const pdfRef = document.getElementById("posPdfUrl").value.trim();
+      const notes = document.getElementById("posNotes").value.trim();
+      const fileInput = document.getElementById("posPdfFile");
+      const file = fileInput ? fileInput.files[0] : null;
+      const id = "pos-" + Date.now();
+
+      if (file) {
+        sessionFileUrls[id] = { url: URL.createObjectURL(file), name: file.name, mime: file.type || "" };
+      }
+
+      if (!state.posEntries) state.posEntries = [];
+      state.posEntries.unshift({
+        id, course, subject, lesson, topic, date, minutes, status,
+        pdfRef: pdfRef || (file ? file.name : ""),
+        notes
+      });
+
+      if (minutes > 0) {
+        state.metrics.unshift({
+          date,
+          subject: `Pós: ${subject}`,
+          topic: `${lesson} — ${topic}`,
+          category: "Pós-Graduação / Base",
+          minutes,
+          pauseMinutes: 0,
+          pages: 0,
+          qTotal: 0,
+          qCorrect: 0
+        });
+      }
+
+      document.getElementById("posLesson").value = "";
+      document.getElementById("posTopic").value = "";
+      document.getElementById("posPdfUrl").value = "";
+      document.getElementById("posNotes").value = "";
+      if (fileInput) fileInput.value = "";
+      saveState();
+      renderPos();
+      renderMetrics();
+      renderSubjectStats();
+      renderHome();
+      alert("Aula da pós registrada com sucesso!");
+    }
+
+    function previewPosFile(id) {
+      const fileData = sessionFileUrls[id];
+      const box = document.getElementById("posFilePreview");
+      if (!fileData || !box) {
+        alert("Este arquivo foi adicionado em outra sessão. Selecione-o novamente para visualizar aqui.");
+        return;
+      }
+      if (fileData.mime.includes("pdf")) {
+        box.innerHTML = `<div class="stat-box"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong>Lendo: ${fileData.name}</strong><button onclick="document.getElementById('posFilePreview').innerHTML=''">Fechar leitura</button></div><iframe src="${fileData.url}" width="100%" height="460" style="border:1px solid var(--border); border-radius:10px; background:#fff;"></iframe></div>`;
+      } else if (fileData.mime.startsWith("image/")) {
+        box.innerHTML = `<div class="stat-box"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong>Visualizando: ${fileData.name}</strong><button onclick="document.getElementById('posFilePreview').innerHTML=''">Fechar</button></div><img src="${fileData.url}" style="max-width:100%; border-radius:10px;" /></div>`;
+      } else {
+        box.innerHTML = `<div class="stat-box"><strong>${fileData.name}</strong> — <a href="${fileData.url}" target="_blank" style="color:var(--accent-strong); font-weight:700;">Abrir arquivo</a></div>`;
+      }
+    }
+
+    function togglePosStatus(id) {
+      const e = (state.posEntries || []).find(x => x.id === id);
+      if (!e) return;
+      e.status = e.status === "Assistida / Concluída" ? "Em andamento" : "Assistida / Concluída";
+      saveState();
+      renderPos();
+    }
+
+    function copyPosSummary() {
+      const list = state.posEntries || [];
+      if (!list.length) return alert("Nenhuma aula registrada na pós ainda.");
+      const lines = list.map(e => `- ${e.course} | ${e.subject} | ${e.lesson}: ${e.topic} (${e.date}, ${e.minutes}m) — ${e.status}`);
+      const txt = "Resumo das aulas da Pós-Graduação:\n\n" + lines.join("\n");
+      navigator.clipboard?.writeText(txt);
+      alert("Resumo da Pós copiado!");
+    }
+
+    function renderPos() {
+      const list = state.posEntries || [];
+      const done = list.filter(e => e.status === "Assistida / Concluída").length;
+      const mins = list.reduce((a, e) => a + (Number(e.minutes) || 0), 0);
+      const uniqueDays = new Set(list.map(e => e.date)).size;
+      const cEl = document.getElementById("posCompletedCount");
+      if (cEl) cEl.textContent = done;
+      const tEl = document.getElementById("posTotalSub");
+      if (tEl) tEl.textContent = `de ${list.length} registradas`;
+      const hEl = document.getElementById("posTotalHours");
+      if (hEl) hEl.textContent = formatHM(mins);
+      const dEl = document.getElementById("posActiveDays");
+      if (dEl) dEl.textContent = `${uniqueDays} dias`;
+
+      const body = document.getElementById("posTableBody");
+      if (!body) return;
+      if (!list.length) {
+        body.innerHTML = `<tr><td colspan="6" class="muted">Nenhuma aula da pós registrada ainda.</td></tr>`;
+        return;
+      }
+      body.innerHTML = list.map(e => `
+        <tr>
+          <td><strong>${e.course}</strong><div class="muted">${e.subject}</div></td>
+          <td><strong>${e.lesson}</strong> — ${e.topic}${e.notes ? `<div class="muted">${e.notes}</div>` : ""}</td>
+          <td>${e.date}</td>
+          <td>${formatHM(e.minutes)}</td>
+          <td><span class="pill ${e.status === 'Assistida / Concluída' ? '' : 'warn'}">${e.status}</span></td>
+          <td>
+            <div class="inline-actions">
+              ${sessionFileUrls[e.id] ? `<button class="soft-accent" onclick="previewPosFile('${e.id}')">Ler aqui</button>` : ""}
+              ${e.pdfRef && /^https?:\/\//.test(e.pdfRef) ? `<a class="btn" href="${e.pdfRef}" target="_blank" style="text-decoration:none;">Abrir PDF</a>` : (e.pdfRef ? `<span class="muted">${e.pdfRef}</span>` : "")}
+              <button onclick="togglePosStatus('${e.id}')">${e.status === 'Assistida / Concluída' ? 'Reabrir' : 'Concluir'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function init() {
+      renderPos();
+      applyAppearance();
+      renderMonthlyCalendar();
+      renderSubjectStats();
+      renderErrorNotebook();
+      const lbl = document.getElementById("activeWeekLabel");
+      if (lbl) lbl.textContent = `Semana ${state.weekNumber || 1}`;
+      renderHome();
+      renderEditalTopics();
+      renderVmAlerts();
+      renderSimulados();
+      renderSchedule();
+      renderRevisions();
+      renderMaterials();
+      renderDoubts();
+      renderVadeMecum();
+      renderMetrics();
+      renderCalendar();
+      updateTimerDisplays();
+    }
+
+    init();
+  </script>
+  <div id="undoBar" class="undo-bar">
+    <span id="undoMsg">Ação concluída.</span>
+    <button onclick="performUndo()">Desfazer</button>
+    <button onclick="hideUndo()" style="background:transparent; color:inherit; font-weight:700;">×</button>
+  </div>
+</body>
+</html>
