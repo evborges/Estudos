@@ -1462,6 +1462,16 @@
 
         <div id="vmLawHeader" class="stat-box" style="margin-top:10px;"></div>
         <div class="stat-box" style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong>Monitor de Atualizações Legislativas (Web via Gemini)</strong>
+              <div class="muted" style="font-size:0.78rem;">Consulta alterações recentes da lei selecionada usando sua chave do Google AI Studio.</div>
+            </div>
+            <button id="vmCheckUpdatesBtn" type="button" class="soft-accent" onclick="checkLawUpdates()">🔄 Checar atualizações na web</button>
+          </div>
+          <div id="vmUpdateResult" class="muted" style="margin-top:8px; font-size:0.84rem; display:none;"></div>
+        </div>
+        <div class="stat-box" style="margin-top:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
             <strong>Lembretes de Atualização / Conferência Legal</strong>
             <span class="muted" style="font-size:0.78rem;">Anote leis a conferir ou textos atualizados</span>
@@ -1792,6 +1802,10 @@
               <input id="tutorAutoSpeak" type="checkbox" style="width:auto;" checked onchange="toggleTutorAutoSpeak()" />
               Responder falando (áudio)
             </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; font-size:0.82rem;">
+              <input id="tutorWebSearch" type="checkbox" style="width:auto;" checked />
+              Busca na web (leis)
+            </label>
             <button onclick="stopTutorSpeech()" title="Parar leitura em voz alta">⏹ Parar voz</button>
             <button onclick="clearTutorChat()" title="Limpar conversa">Limpar chat</button>
           </div>
@@ -2093,7 +2107,18 @@
       { id: "lei12209", name: "Processo Administrativo BA (Lei 12.209/2011)", axis: "Estadual BA", total: 215, read: [] },
       { id: "gcm13022", name: "Estatuto Geral das Guardas (Lei 13.022/2014)", axis: "GCM", total: 23, read: [] },
       { id: "igualdade", name: "Estatuto da Igualdade Racial (Lei 12.288/2010)", axis: "Direitos Humanos", total: 65, read: [] },
-      { id: "mariapenha", name: "Lei Maria da Penha (Lei 11.340/2006)", axis: "Direitos Humanos", total: 46, read: [] }
+      { id: "mariapenha", name: "Lei Maria da Penha (Lei 11.340/2006)", axis: "Direitos Humanos", total: 46, read: [] },
+      { id: "ctn", name: "Código Tributário Nacional (Lei 5.172/1966)", axis: "Tributário", total: 218, read: [] },
+      { id: "cdc", name: "Código de Defesa do Consumidor (Lei 8.078/1990)", axis: "Consumidor", total: 119, read: [] },
+      { id: "eca", name: "Estatuto da Criança e do Adolescente (Lei 8.069/1990)", axis: "Infância e Juventude", total: 267, read: [] },
+      { id: "ce", name: "Código Eleitoral (Lei 4.737/1965)", axis: "Eleitoral", total: 383, read: [] },
+      { id: "crimes_hediondos", name: "Lei de Crimes Hediondos (Lei 8.072/1990)", axis: "Penal Especial", total: 5, read: [] },
+      { id: "drogas", name: "Lei de Drogas (Lei 11.343/2006)", axis: "Penal Especial", total: 75, read: [] },
+      { id: "org_criminosa", name: "Organizações Criminosas (Lei 12.850/2013)", axis: "Penal Especial", total: 26, read: [] },
+      { id: "abuso_autoridade", name: "Abuso de Autoridade (Lei 13.869/2019)", axis: "Penal Especial", total: 45, read: [] },
+      { id: "interceptacao", name: "Interceptação Telefônica (Lei 9.296/1996)", axis: "Penal Especial", total: 12, read: [] },
+      { id: "lavagem_dinheiro", name: "Lavagem de Dinheiro (Lei 9.613/1998)", axis: "Penal Especial", total: 18, read: [] },
+      { id: "estatuto_desarmamento", name: "Estatuto do Desarmamento (Lei 10.826/2003)", axis: "Penal Especial", total: 37, read: [] }
     ];
 
     const CALENDAR_EVENTS = [
@@ -3012,6 +3037,14 @@
       if (idx >= 0) law.read.splice(idx, 1);
       else law.read.push(num);
       saveState();
+      if (state && Array.isArray(state.laws)) {
+        const existingIds = new Set(state.laws.map(l => l.id));
+        DEFAULT_LAWS.forEach(dl => {
+          if (!existingIds.has(dl.id)) {
+            state.laws.push(JSON.parse(JSON.stringify(dl)));
+          }
+        });
+      }
       renderVadeMecum();
     }
 
@@ -4532,14 +4565,19 @@
 
         const sysPrompt = "Você é um tutor jurídico especialista em concursos públicos brasileiros (PGE, DPE, Magistratura, Analista Jurídico e carreiras administrativas). Responda em português do Brasil de forma clara, didática, objetiva, citando artigos de lei seca e exceções cobradas em prova quando pertinente. Evite excesso de símbolos especiais para que a leitura em voz alta fique natural.";
 
+        const useWebSearch = !!document.getElementById("tutorWebSearch")?.checked;
+        const reqBody = {
+          systemInstruction: { parts: [{ text: sysPrompt }] },
+          contents: recent,
+          generationConfig: { temperature: 0.4 }
+        };
+        if (useWebSearch) {
+          reqBody.tools = [{ google_search: {} }];
+        }
         const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sysPrompt }] },
-            contents: recent,
-            generationConfig: { temperature: 0.4 }
-          })
+          body: JSON.stringify(reqBody)
         });
 
         const data = await resp.json();
@@ -4547,7 +4585,15 @@
           const errMsg = data?.error?.message || `Erro HTTP ${resp.status}`;
           throw new Error(errMsg);
         }
-        const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "Não recebi texto de resposta.";
+        let reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "Não recebi texto de resposta.";
+        const chunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+        const links = chunks
+          .map(c => c?.web?.uri ? `- ${c.web.title || "Fonte"}: ${c.web.uri}` : null)
+          .filter(Boolean);
+        if (links.length) {
+          const uniqueLinks = Array.from(new Set(links)).slice(0, 4);
+          reply += "\n\nFontes consultadas:\n" + uniqueLinks.join("\n");
+        }
         state.tutorHistory.push({ role: "ai", text: reply.trim() });
         saveState();
         renderTutorChat();
@@ -4566,6 +4612,74 @@
         sendBtn.disabled = false;
         sendBtn.textContent = "Enviar pergunta";
       }
+    }
+
+    async function checkLawUpdates() {
+      const apiKey = (state.geminiApiKey || "").trim();
+      if (!apiKey) {
+        switchTab("tutor");
+        const det = document.getElementById("tutorKeyDetails");
+        if (det) det.open = true;
+        alert("Configure sua chave gratuita do Google AI Studio na aba Tutor IA (Voz) para checar atualizações legislativas.");
+        return;
+      }
+      const lawId = document.getElementById("vmLawSelect")?.value;
+      const law = state.laws.find(l => l.id === lawId) || state.laws[0];
+      if (!law) return;
+
+      const btn = document.getElementById("vmCheckUpdatesBtn");
+      const box = document.getElementById("vmUpdateResult");
+      if (btn) { btn.disabled = true; btn.textContent = "Consultando..."; }
+      if (box) { box.style.display = "block"; box.innerHTML = "Buscando alterações legislativas recentes na web..."; }
+
+      try {
+        const model = state.geminiModel || "gemini-3.5-flash-lite";
+        const prompt = `Verifique na web alterações legislativas recentes (2025 e 2026) na norma brasileira: "${law.name}". Liste em tópicos curtos o que mudou ou o que merece atenção para concursos, e finalize com o aviso de conferir no texto oficial (Planalto / DOE-BA).`;
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            tools: [{ google_search: {} }],
+            generationConfig: { temperature: 0.2 }
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data?.error?.message || `Erro HTTP ${resp.status}`);
+        const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "Sem novidades encontradas.";
+        const chunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+        const fontes = Array.from(new Set(chunks.map(c => c?.web?.uri).filter(Boolean))).slice(0, 3);
+
+        if (box) {
+          box.innerHTML = `
+            <div style="white-space:pre-wrap; line-height:1.45;">${escapeHtml(text.trim())}</div>
+            ${fontes.length ? `<div style="margin-top:8px;"><strong>Fontes:</strong> ${fontes.map(u => `<a href="${u}" target="_blank" style="color:var(--accent-strong);">${u}</a>`).join(" • ")}</div>` : ""}
+            <div class="inline-actions" style="margin-top:8px;">
+              <button type="button" onclick="saveLawUpdateToAlert('${law.id}')">+ Salvar nos Lembretes de Atualização</button>
+            </div>
+          `;
+          box.dataset.lastSummary = `${law.name}: ${text.trim().slice(0, 220)}`;
+        }
+      } catch (err) {
+        if (box) box.innerHTML = `<span style="color:var(--danger);">Erro ao checar atualizações: ${escapeHtml(err.message || "falha na consulta")}</span>`;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "🔄 Checar atualizações na web"; }
+      }
+    }
+
+    function saveLawUpdateToAlert() {
+      const box = document.getElementById("vmUpdateResult");
+      const summary = box?.dataset?.lastSummary;
+      if (!summary) return;
+      state.vmAlerts.unshift({
+        id: "vma-" + Date.now(),
+        text: summary,
+        done: false,
+        date: new Date().toLocaleDateString("pt-BR")
+      });
+      saveState();
+      renderVmAlerts();
+      alert("Resumo salvo nos Lembretes de Atualização!");
     }
 
     function init() {
