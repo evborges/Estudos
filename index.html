@@ -4354,7 +4354,8 @@
       if (!apiKey) return;
 
       if (!state.tutorHistory) state.tutorHistory = [];
-      state.tutorHistory.push({ role: "user", text: "🎤 [Pergunta enviada por áudio]" });
+      const userMsgIdx = state.tutorHistory.length;
+      state.tutorHistory.push({ role: "user", text: "🎤 [Transcrevendo áudio...]" });
       renderTutorChat();
 
       sendBtn.disabled = true;
@@ -4365,7 +4366,7 @@
         const cleanMime = (mimeType || "audio/webm").split(";")[0];
         const model = state.geminiModel || "gemini-3.5-flash-lite";
 
-        const recent = state.tutorHistory.slice(-7, -1).map(m => ({
+        const recent = state.tutorHistory.slice(Math.max(0, userMsgIdx - 6), userMsgIdx).map(m => ({
           role: m.role === "user" ? "user" : "model",
           parts: [{ text: m.text }]
         }));
@@ -4374,11 +4375,11 @@
           role: "user",
           parts: [
             { inlineData: { mimeType: cleanMime, data: base64Audio } },
-            { text: "Ouça a pergunta gravada neste áudio, entenda o que foi perguntado e responda de forma clara, didática e objetiva." }
+            { text: "Ouça o áudio anexado e responda EXATAMENTE neste formato de duas seções:\nTRANSCRIÇÃO: <escreva fielmente em português do Brasil tudo o que foi falado no áudio>\nRESPOSTA: <responda à dúvida de forma clara, didática e objetiva, citando artigos de lei seca e exceções quando pertinente>" }
           ]
         });
 
-        const sysPrompt = "Você é um tutor jurídico especialista em concursos públicos brasileiros (PGE, DPE, Magistratura, Analista Jurídico e carreiras administrativas). Responda em português do Brasil de forma clara, didática, objetiva, citando artigos de lei seca e exceções cobradas em prova quando pertinente. Comece resumindo brevemente o que entendeu da pergunta em áudio e em seguida dê a explicação completa. Evite excesso de símbolos especiais para que a leitura em voz alta fique natural.";
+        const sysPrompt = "Você é um tutor jurídico especialista em concursos públicos brasileiros (PGE, DPE, Magistratura, Analista Jurídico e carreiras administrativas). Responda em português do Brasil de forma clara, didática e objetiva. Siga rigorosamente o formato solicitado com TRANSCRIÇÃO: na primeira linha e RESPOSTA: logo abaixo. Evite excesso de símbolos especiais para que a leitura em voz alta fique natural.";
 
         const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: "POST",
@@ -4386,7 +4387,7 @@
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: sysPrompt }] },
             contents: recent,
-            generationConfig: { temperature: 0.4 }
+            generationConfig: { temperature: 0.3 }
           })
         });
 
@@ -4395,15 +4396,29 @@
           const errMsg = data?.error?.message || `Erro HTTP ${resp.status}`;
           throw new Error(errMsg);
         }
-        const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "Não recebi texto de resposta.";
-        state.tutorHistory.push({ role: "ai", text: reply.trim() });
+        const rawReply = (data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "").trim();
+
+        let transcript = "";
+        let answerText = rawReply;
+        const parsedMatch = rawReply.match(/TRANSCRI[ÇC][ÃA]O:\s*([\s\S]*?)\n+RESPOSTA:\s*([\s\S]*)/i);
+        if (parsedMatch) {
+          transcript = parsedMatch[1].trim();
+          answerText = parsedMatch[2].trim();
+        }
+
+        state.tutorHistory[userMsgIdx].text = transcript
+          ? `🎤 "${transcript}"`
+          : "🎤 [Pergunta enviada por áudio]";
+
+        state.tutorHistory.push({ role: "ai", text: answerText || "Não recebi texto de resposta." });
         saveState();
         renderTutorChat();
 
-        if (state.tutorAutoSpeak !== false) {
-          speakTutorText(reply);
+        if (state.tutorAutoSpeak !== false && answerText) {
+          speakTutorText(answerText);
         }
       } catch (err) {
+        state.tutorHistory[userMsgIdx].text = "🎤 [Áudio não transcrito]";
         state.tutorHistory.push({
           role: "ai",
           text: "Não consegui processar o áudio agora (" + (err.message || "erro de conexão") + "). Verifique sua chave do Google AI Studio ou tente digitar a pergunta."
